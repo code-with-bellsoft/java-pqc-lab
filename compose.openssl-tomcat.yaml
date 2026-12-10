@@ -1,0 +1,16 @@
+# Experiment 02 override (docs/experiments/02-openssl-tomcat.md). Used only by
+# scripts/experiments/02-openssl-tomcat.sh together with compose.yaml:
+#   docker compose -f compose.yaml -f compose.openssl-tomcat.yaml up -d --no-build
+# The app image (stage-a / stage-b of docker/app-openssl.Dockerfile) is built
+# by the runner. Everything else - upstreams, client, PKI, hardening, secrets,
+# ports - comes unchanged from compose.yaml.
+services:
+  app:
+    image: java-pqc-lab/app:${APP_IMAGE_TAG:?set by the experiment runner}
+    pull_policy: never
+    environment:
+      # jsse (Stage A) | openssl (Stage B: Tomcat Native for the inbound connector)
+      LAB_TOMCAT_TLS_IMPLEMENTATION: ${LAB_TOMCAT_TLS_IMPLEMENTATION:?set by the experiment runner}
+    volumes:
+      # Lab CA certificate only (no keys), for the app-container OpenSSL CLI probe.
+      - ${LAB_CERTS_DIR:-./certs}/ca/ca.crt:/certs/ca.crt:ro
