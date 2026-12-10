@@ -1,0 +1,15 @@
+# Generated local test PKI (private keys, keystores, passwords) - never commit.
+/certs/*
+!/certs/.gitkeep
+
+# Raw test output.
+/results/*
+!/results/.gitkeep
+
+# Build output and IDE files.
+/target/
+/.mvn/wrapper/maven-wrapper.jar
+.idea/
+.vscode/
+*.iml
+.env.local

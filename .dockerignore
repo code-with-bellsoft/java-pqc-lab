@@ -1,0 +1,9 @@
+# Keep the build context small and never send keys or results to the daemon.
+certs/
+results/
+target/
+.git/
+.idea/
+.vscode/
+*.iml
+*.log
