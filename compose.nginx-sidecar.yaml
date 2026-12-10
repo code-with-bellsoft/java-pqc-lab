@@ -1,0 +1,49 @@
+# Experiment 03 override (docs/experiments/03-nginx-sidecar.md), used with
+# compose.yaml by scripts/experiments/03-nginx-sidecar.sh:
+#   docker compose -f compose.yaml -f compose.nginx-sidecar.yaml ...
+#
+# Networks:
+#   default  openssl-client, nginx, upstreams     (independent probe and controls)
+#   backend  internal: nginx <-> app              (PLAINTEXT HTTP, lab trust boundary)
+#   egress   internal: app <-> upstreams          (outbound Java TLS, unchanged)
+# The app has no published port and is not on "default": the probe can reach
+# it only through NGINX. Only NGINX publishes a port, on loopback.
+services:
+  app:
+    environment:
+      SERVER_SSL_ENABLED: "false"     # existing setting: inbound listener is plain HTTP on 8443
+    ports: !reset []
+    networks: [backend, egress]
+
+  upstream-compatible:
+    networks: [default, egress]
+
+  upstream-hybrid-only:
+    networks: [default, egress]
+
+  nginx:
+    image: bellsoft/hardened-nginx:1.30-nonroot-musl@sha256:e4f0748b209b462183b56e78bb161c036ac55dd2b0599d63f114cb07cb38a5b5
+    pull_policy: missing
+    command: ["/usr/sbin/nginx", "-c", "/etc/nginx-lab/nginx.conf", "-g", "daemon off;"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=16m,uid=10001,gid=10001,mode=0700
+    volumes:
+      - ./docker/nginx-sidecar/nginx.conf:/etc/nginx-lab/nginx.conf:ro
+      # Proxy-only copy of the lab app key (group 10001, mode 0640), prepared by the runner.
+      - ${LAB_CERTS_DIR:-./certs}/nginx-sidecar/server.crt:/etc/nginx-lab/tls/server.crt:ro
+      - ${LAB_CERTS_DIR:-./certs}/nginx-sidecar/server.key:/etc/nginx-lab/tls/server.key:ro
+    ports:
+      - "127.0.0.1:${APP_HOST_PORT:-8443}:8443"
+    networks: [default, backend]
+    depends_on:
+      app:
+        condition: service_healthy
+
+networks:
+  backend:
+    internal: true
+  egress:
+    internal: true

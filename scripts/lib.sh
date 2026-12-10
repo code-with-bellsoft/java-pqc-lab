@@ -58,8 +58,17 @@ ROOT_DIR_DOCKER="$(host_path "${ROOT_DIR}")"
 mkdir -p "${CERTS_DIR}"
 LAB_CERTS_DIR="$(host_path "${CERTS_DIR}")"
 export LAB_CERTS_DIR
-compose() { docker compose --project-directory "${ROOT_DIR_DOCKER}" -f "${ROOT_DIR_DOCKER}/compose.yaml" "$@"; }
-compose_quiet() { docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" -f "${ROOT_DIR_DOCKER}/compose.yaml" "$@"; }
+# Opt-in for experiments: LAB_COMPOSE_OVERRIDE=<file relative to the repo root>
+# is added after compose.yaml for every Compose call of the scripts.
+COMPOSE_FILES=(-f "${ROOT_DIR_DOCKER}/compose.yaml")
+[[ -z "${LAB_COMPOSE_OVERRIDE:-}" ]] || COMPOSE_FILES+=(-f "${ROOT_DIR_DOCKER}/${LAB_COMPOSE_OVERRIDE}")
+compose() { docker compose --project-directory "${ROOT_DIR_DOCKER}" "${COMPOSE_FILES[@]}" "$@"; }
+compose_quiet() { docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" "${COMPOSE_FILES[@]}" "$@"; }
+
+# Opt-in for experiments: LAB_APP_CONNECT=<host:port> is the address dialled for
+# the logical host "app" (e.g. a TLS proxy). SNI, HTTP Host and the
+# certificate identity that is verified stay "app". Default: app:8443.
+app_connect() { printf '%s' "${LAB_APP_CONNECT:-app:8443}"; }
 
 lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
@@ -485,12 +494,13 @@ wait_log_contains() {
 #   results/<id>.trace.txt   decoded handshake (-trace) and OpenSSL errors
 #   results/<id>.exit        exit status (124 = timeout, inside the container or on the host)
 run_s_client() {
-  local id=$1 host=$2 groups=$3 path=$4 group_opt=""
+  local id=$1 host=$2 groups=$3 path=$4 group_opt="" target="$2:8443"
   [[ "${groups}" == default ]] || group_opt="-groups ${groups}"
+  [[ "${host}" != app ]] || target=$(app_connect)
   mkdir -p "${RESULTS_DIR}"
   # HTTP/1.0 keeps the response unchunked; Connection: close makes the server end the exchange.
   local cmd="printf 'GET ${path} HTTP/1.0\\r\\nHost: ${host}\\r\\nConnection: close\\r\\n\\r\\n' \
-    | timeout ${TEST_TIMEOUT} openssl s_client -connect ${host}:8443 -servername ${host} \
+    | timeout ${TEST_TIMEOUT} openssl s_client -connect ${target} -servername ${host} \
         -CAfile /certs/ca.crt -verify_hostname ${host} -verify_return_error \
         -tls1_3 ${group_opt} -ign_eof -trace -msgfile /dev/stderr"
   raw_s_client "${id}" "${cmd}"
@@ -501,7 +511,7 @@ run_s_client() {
 raw_s_client() {
   local rc=0
   timeout -k 5 "${PROBE_WALL_TIMEOUT}" docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" \
-      -f "${ROOT_DIR_DOCKER}/compose.yaml" run --rm -T openssl-client sh -c "$2" \
+      "${COMPOSE_FILES[@]}" run --rm -T openssl-client sh -c "$2" \
     > "${RESULTS_DIR}/$1.stdout.txt" 2> "${RESULTS_DIR}/$1.trace.txt" || rc=$?
   echo "${rc}" > "${RESULTS_DIR}/$1.exit"
 }

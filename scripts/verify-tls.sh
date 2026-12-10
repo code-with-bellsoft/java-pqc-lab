@@ -28,7 +28,7 @@ INBOUND_POLICY=""
 if probe_ok inbound-policy '"inboundServer"'; then
   listeners=$(grep -oE '"inboundServer":\{.*' "${RESULTS_DIR}/inbound-policy.stdout.txt" | head -n 1 || true)
   listeners=${listeners%%\"note\":*}
-  n=$(printf '%s' "${listeners}" | grep -o '"connector":' | wc -l | tr -d ' ')
+  n=$( { printf '%s' "${listeners}" | grep -o '"connector":' || true; } | wc -l | tr -d ' ')   # 0 listeners must not abort the phase
   if [[ "${n}" == 1 ]] && printf '%s' "${listeners}" | grep -q '"connector":"https-jsse-nio-8443"' \
      && printf '%s' "${listeners}" | grep -q '"namedGroupsAuthoritative":true'; then
     INBOUND_POLICY=$(printf '%s' "${listeners}" | grep -oE '"namedGroups":\[[^]]*\]' | sed -E 's/.*\[(.*)\]/\1/' | tr -d '"')
@@ -63,7 +63,7 @@ raw_s_client ctl-dns "timeout ${TEST_TIMEOUT} openssl s_client -connect no-such-
 control ctl-dns "unresolvable host" DNS_ERROR
 raw_s_client ctl-refused "timeout ${TEST_TIMEOUT} openssl s_client -connect 127.0.0.1:8443 -tls1_3 -groups X25519MLKEM768 ${TRACE} </dev/null"
 control ctl-refused "nothing listening" CONNECTION_REFUSED
-raw_s_client ctl-cert "timeout ${TEST_TIMEOUT} openssl s_client -connect app:8443 -servername app -CAfile /certs/ca.crt -verify_hostname wrong-name -verify_return_error -tls1_3 ${TRACE} </dev/null"
+raw_s_client ctl-cert "timeout ${TEST_TIMEOUT} openssl s_client -connect $(app_connect) -servername app -CAfile /certs/ca.crt -verify_hostname wrong-name -verify_return_error -tls1_3 ${TRACE} </dev/null"
 control ctl-cert "hostname mismatch" CERT_ERROR
 raw_s_client ctl-timeout "(sleep 10 | nc -l -p 9443 >/dev/null &); sleep 1; timeout 3 openssl s_client -connect 127.0.0.1:9443 -tls1_3 ${TRACE} </dev/null"
 control ctl-timeout "peer never answers" TIMEOUT
