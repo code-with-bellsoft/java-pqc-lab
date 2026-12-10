@@ -4,50 +4,75 @@
 `experiment/01-modern-java`, from the approved baseline `3b2ba91`.
 **Outcome:** both conditions pass all 23 required checks. Java 27
 negotiates `X25519MLKEM768` inbound and outbound, including against the
-hybrid-only peer, and still accepts an X25519-only client. One acceptance
-item is **not met**: the app JARs in the two images are not byte-identical.
-See Deviations.
+hybrid-only peer, and still accepts an X25519-only client. Both runtime
+images now contain the byte-identical app JAR. The review findings of
+`docs/reviews/01-modern-java-review.md` (FAIL on `2249230`) are corrected
+below.
 
 ## Implementation changes
 
 | File | Change |
 |---|---|
-| `scripts/expectations/modern-java.env` | new; a copy of `baseline.env` with the changes the specification lists. Java `27` / `27.0.1.1+5`, HttpClient and inbound hybrid groups `present`, and `success:X25519MLKEM768` for OpenSSL default → Java, OpenSSL hybrid-only → Java, Java → compatible and Java → hybrid-only. Everything else is unchanged. |
-| `scripts/experiments/01-modern-java.sh` | new; the specification's reproduction command, verbatim in effect: one Compose project (`java-pqc-modern-compare`), the same OpenSSL tag and PKI, `BUILDX_NO_DEFAULT_ATTESTATIONS=1`, the Java 21 control first and Java 27 only if the control passes. It then compares the OpenSSL image ID, the PKI marker and `/app/app.jar` SHA-256 in `results/modern-compare/comparison.txt`, and exits non-zero on any difference. |
-| `docs/experiments/01-modern-java.md` | the specification, committed as provided |
+| `scripts/expectations/modern-java.env` | new; a copy of `baseline.env` with the specified changes: Java `27` / `27.0.1.1+5`, HttpClient and inbound hybrid groups `present`, and `success:X25519MLKEM768` for the four Java-facing hybrid rows |
+| `scripts/experiments/01-modern-java.sh` | experiment wrapper (corrected, see below) |
+| `docker/app.Dockerfile` | new optional build arg `APP_JAR_SOURCE` (default `build`). The final stage copies `/build/out/app.jar` from `FROM ${APP_JAR_SOURCE} AS jar`. With the default, the build stage and the image are as before. |
+| `compose.yaml` | passes `APP_JAR_SOURCE`, plus `no_cache: ${APP_NO_CACHE:-false}` for the app service (default unchanged) |
+| `scripts/tests/test-experiment-01.sh` | new; offline regression test for the wrapper |
+| `docs/experiments/01-modern-java.md`, `docs/reviews/01-modern-java-review.md` | the specification and the review, committed as provided |
 
-The runtime is selected only via the existing `APP_RUNTIME_IMAGE` build arg:
+The runtime is selected only via `APP_RUNTIME_IMAGE`:
 `bellsoft/hardened-liberica-runtime-container:jre-27.0.1.1_5-nonroot-musl@sha256:a5120478fbcc637ca66e7a326810889db34c887bcb133ea88ea2678b7e7cbc08`.
-There are no Java source, Maven, Dockerfile, Compose, certificate, OpenSSL or
-verification-script changes. No JSSE group overrides, native libraries or
-extra providers were added. `baseline.env` is unchanged.
+There are no Java source, Maven, certificate, OpenSSL, expectation-baseline
+or shared verification-script changes.
+
+## Corrections after review
+
+1. **A failed control could be masked by stale results.** Each condition's
+   exit status is now checked explicitly. Each invocation writes to a new,
+   unique `results/modern-compare/<compare id>/` (it refuses an existing one),
+   and accepts only the single `run-*` directory it created there, with
+   `verdict=PASS`. Java 27 does not run after a failed control, and nothing
+   older is ever read.
+2. **Failed extractions could certify identity.** `jar_sha` checks each step:
+   container creation, `docker cp`, tar extraction, a non-empty JAR, and
+   `unzip -tqq` integrity. Only then does it hash. It always removes the
+   temporary container. Any failure aborts the comparison before anything is
+   written.
+3. **JAR identity.** The app artifact is built **once** with the existing
+   Java 21 build stage (`docker build --target build`, tagged
+   `java-pqc-lab/app-artifact:<compare id>`). Both runtime images copy its JAR
+   via `APP_JAR_SOURCE`. The comparison requires the artifact, Java 21 and
+   Java 27 JAR SHA-256 to be equal.
+   * **Found during verification.** The first live run with an artifact
+     failed the new comparison, which is correct behavior. Both builds took
+     their `FROM` from the artifact (`…@sha256:1f77a38f…`), but BuildKit
+     reported `COPY --from=jar` as `CACHED` and gave the Java 21 image a
+     previous build's layer holding a different, same-size JAR (`8266f73d…`
+     vs the artifact's `48e947fd…`).
+   * **Fix.** The wrapper therefore sets `APP_NO_CACHE=true`, so the app
+     image is assembled without cache. The build stage is unused in that
+     mode, so no Maven step runs. Only the runtime `FROM` and `COPY` are
+     redone.
 
 ## Test results
 
-Run with `scripts/experiments/01-modern-java.sh` on Docker 29.10.1 /
-Compose 5.8.1, linux/amd64. Raw output (Git-ignored) is under
-`results/modern-compare/`.
+| Test | Result |
+|---|---|
+| `scripts/tests/test-experiment-01.sh` (stub runner and `docker`) | **23 passed, 0 failed**. This includes a failed control with older passing results present (nonzero, Java 27 not run), Java 27 failing, exit 0 without a run directory or with `verdict=FAIL`, a reused comparison id, both copies failing (the reviewer's case), one copy failing, the artifact copy failing, an invalid archive, a corrupt or empty JAR, differing JARs, an artifact different from the images, and a failed artifact build. Every created container was removed. |
+| `scripts/tests/test-harness.sh` (baseline regression) | 75 passed, 0 failed |
+| Default build path (`APP_JAR_SOURCE` unset) | builds from the Dockerfile's own build stage, as before |
+| Live acceptance: `scripts/experiments/01-modern-java.sh`, comparison `20261210t135711z-2701` | **exit 0**. Java 21 control 23/23 and Java 27 23/23, runner, inbound and outbound `completed` |
 
-| Condition | Run | Verdict |
-|---|---|---|
-| Java 21 control (`EXPECTATIONS=baseline`) | `java21/run-20261210T132111Z` | 23 passed, 0 failed, runner, inbound and outbound `completed`, exit 0 |
-| Java 27 (`EXPECTATIONS=modern-java`) | `java27/run-20261210T132303Z` | 23 passed, 0 failed, runner, inbound and outbound `completed`, exit 0 |
+`results/modern-compare/20261210t135711z-2701/comparison.txt` (Git-ignored):
 
-Shared inputs, verified by the script:
+* OpenSSL image `sha256:49cecb31…a5a8` and 3.5.10 in both runs (`same_openssl_image=yes`), and the same PKI marker (`same_pki_marker=yes`).
+* Artifact image `sha256:1f77a38f…`.
+* `/app/app.jar` SHA-256 is `48e947fd620d63bd82d0bd7df142fd4e328d6e496fd2b75e24a0f36498f94144` for the artifact, Java 21 and Java 27 (`same_app_jar=yes`, `app_jar_is_artifact=yes`).
+* App images: Java 21 `sha256:26f90ef6…`, Java 27 `sha256:41d73092…`.
 
-* OpenSSL image `sha256:49cecb318807…a5a8` in both runs (`same_openssl_image=yes`).
-* The same OpenSSL version (3.5.10).
-* The same PKI marker (`same_pki_marker=yes`). The Java 27 run reused the PKI generated by the control.
-
-The control reproduces the approved baseline. Both Java-facing hybrid-only
-paths are rejected with the existing causal evidence. For the inbound path
-that evidence is JSSE `unexpected_message` from the HelloRetryRequest
-group-selection failure. For the outbound path it is the upstream's `no
-suitable key share` and `handshake_failure(40)`.
-
-An earlier pair of runs (Java 21 `run-20261210T131335Z`, Java 27
-`run-20261210T131530Z`) also passed 23/23 each. It had the same JAR-hash
-mismatch.
+The artifact's Maven step was a BuildKit cache hit of the same sources
+(`#12 CACHED`). Its 21 tests ran when that layer was built. The reviewer's
+independent build also ran 21 tests with no failures.
 
 ## Negotiated groups and handshake evidence
 
@@ -65,7 +90,9 @@ HTTP 200.
 | OpenSSL hybrid-only → hybrid-only | `X25519MLKEM768` | `X25519MLKEM768` | server and client agree |
 | OpenSSL X25519-only → hybrid-only | rejected | rejected | upstream `no suitable key share`, `handshake_failure(40)` sent and received; offer `x25519` ∩ policy `x25519mlkem768` = ∅ |
 
-Diagnostics and environment for Java 27, from the run's checks and `versions.txt`:
+Groups observed in the corrected acceptance run are identical to the earlier
+runs and to the review. Diagnostics and environment for Java 27, from the
+run's checks and `versions.txt`:
 
 * Runtime `27.0.1.1+5`.
 * ML-KEM `KeyPairGenerator` from `SunJCE`.
@@ -75,34 +102,17 @@ Diagnostics and environment for Java 27, from the run's checks and `versions.txt
 * UID 10001.
 * Whole-image inventory: 745 entries, with no OpenSSL binary, libssl, libcrypto or Tomcat Native.
 
-## Deviations
+## Deviations and unresolved issues
 
-1. **The app JAR is not byte-identical across the two images (acceptance item
-   not met).** SHA-256 `/app/app.jar`:
-   * Java 21: `8266f73d75e3434000c0e81b446895df3951c879df7b8df2a2046a8161fe56e4`.
-   * Java 27: `48e947fd620d63bd82d0bd7df142fd4e328d6e496fd2b75e24a0f36498f94144`.
-
-   Both are 20,017,956 bytes, built from the same sources (`3b2ba91`) by the
-   same JDK 21 build stage. They differ in build timestamps (JAR entry mtimes
-   15:29 and 15:48). Cause: the Maven build is not byte-reproducible, and the
-   BuildKit/containerd store holds several equivalent cached results for that
-   build stage. Three exist in total, from earlier verification builds,
-   including a 15:54 one in `java21-itest` and `java21-review-r2`. Both
-   conditions reported the build step `CACHED`, but each received a different
-   result. `docker buildx prune --filter type=regular`, followed by a full
-   rerun, gave the same two images. Per the owner's decision this is
-   reported, not worked around. No pom change and no image deletion were
-   made.
-2. **Java 27's default group list differs beyond the hybrid group.** It ends
-   at `ffdhe4096`, whereas Java 21 enabled `ffdhe6144` and `ffdhe8192`. This
-   is a default of the runtime, not configured, and no check depends on it.
-
-## Unresolved issues
-
-* JAR identity is not established. To establish it, make the build
-  reproducible, for example with `project.build.outputTimestamp` in
-  `pom.xml`, which changes baseline build config. Alternatively, build both
-  images from a single build-stage result, then rerun the comparison.
-  Everything else in the comparison held: same OpenSSL image ID, PKI and
-  sources, and only the runtime layer changed.
-* Only linux/amd64 was tested. The specification notes the Java 27 index also contains arm64.
+* The JAR is identical because it is built once and copied. The Maven build
+  itself is still not byte-reproducible (timestamps), so builds of the same
+  sources at different times yield different JARs. This is outside this
+  experiment's scope.
+* BuildKit's COPY cache could serve a stale layer for a different same-size
+  JAR. This is avoided here by `APP_NO_CACHE=true`, and the root cause was not
+  investigated further. The fail-closed hash comparison detects any
+  recurrence.
+* Java 27's default group list ends at `ffdhe4096`, whereas Java 21 also
+  enabled `ffdhe6144`/`ffdhe8192`. This is a runtime default, and no check
+  depends on it.
+* Only linux/amd64 was tested.

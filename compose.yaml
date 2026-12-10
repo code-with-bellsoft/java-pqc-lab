@@ -36,6 +36,12 @@ services:
       args:
         # Unset -> the pinned Java 21 default in docker/app.Dockerfile is used.
         - APP_RUNTIME_IMAGE
+        # Unset -> the JAR comes from the Dockerfile's own build stage.
+        - APP_JAR_SOURCE
+      # true only when APP_JAR_SOURCE names a prebuilt artifact: BuildKit's COPY
+      # cache can serve a layer holding a different (same-size) JAR, so the
+      # two-layer runtime image is assembled without cache. No Maven step runs.
+      no_cache: ${APP_NO_CACHE:-false}
     image: java-pqc-lab/app:${APP_IMAGE_TAG:-java21-baseline}
     <<: *hardening
     tmpfs:
