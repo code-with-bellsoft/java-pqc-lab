@@ -45,6 +45,9 @@ class PqcLabApplicationTest {
                 .andExpect(jsonPath("$.runtime.javaRuntimeVersion").isNotEmpty())
                 .andExpect(jsonPath("$.algorithmAvailability['X25519 (KeyAgreement)'].available").value(true))
                 .andExpect(jsonPath("$.tlsConfiguration.httpClientSslContextProvider.name").isNotEmpty())
+                // Mock servlet environment: no Tomcat listener, so no inbound policy can be claimed.
+                .andExpect(jsonPath("$.tlsConfiguration.inboundServer.status").value(org.hamcrest.Matchers.startsWith("web server not initialised")))
+                .andExpect(jsonPath("$.tlsConfiguration.inboundServer.listeners").isEmpty())
                 .andExpect(jsonPath("$.negotiated.observableHere").value(false));
     }
 }

@@ -1,0 +1,643 @@
+javax.net.ssl|ALL|10|main|2026-12-10 12:06:43.798 GMT|null:-1|done seeding of SecureRandom
+2026-12-10T12:06:43.810Z  INFO 1 --- [java-pqc-lab] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8443 (https) with context path '/'
+2026-12-10T12:06:43.827Z  INFO 1 --- [java-pqc-lab] [           main] com.example.pqclab.PqcLabApplication     : Started PqcLabApplication in 1.899 seconds (process running for 2.371)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.656 GMT|null:-1|System property jdk.tls.server.SignatureSchemes is set to 'null'
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.658 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.659 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.660 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.660 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.661 GMT|null:-1|READ: TLSv1 handshake, length = 1400
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.668 GMT|null:-1|System property jdk.tls.server.disableExtensions is set to 'null'
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.668 GMT|null:-1|Ignore unknown or unsupported extension (
+"session_ticket (35)": {
+  
+}
+)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.669 GMT|null:-1|Ignore unknown or unsupported extension (
+"encrypt_then_mac (22)": {
+  
+}
+)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.669 GMT|null:-1|Ignore unknown or unsupported extension (
+"extended_master_secret (23)": {
+  
+}
+)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.676 GMT|null:-1|Consuming ClientHello handshake message (
+"ClientHello": {
+  "client version"      : "TLSv1.2",
+  "random"              : "08B4D62539E45AD91604F8CD1CFE537A0A2D06EFA9ACBBAC905D6D212A77CFDA",
+  "session id"          : "4CE84C3F9ED216E97F9A95596EBB33BA35412455366B0B8D2BF324126B66B363",
+  "cipher suites"       : "[TLS_AES_256_GCM_SHA384(0x1302), TLS_CHACHA20_POLY1305_SHA256(0x1303), TLS_AES_128_GCM_SHA256(0x1301)]",
+  "compression methods" : "00",
+  "extensions"          : [
+    "server_name (0)": {
+      type=host_name (0), value=app
+    },
+    "supported_groups (10)": {
+      "named groups": [UNDEFINED-NAMED-GROUP(4588)]
+    },
+    "session_ticket (35)": {
+      <empty>
+    },
+    "encrypt_then_mac (22)": {
+      
+    },
+    "extended_master_secret (23)": {
+      <empty>
+    },
+    "signature_algorithms (13)": {
+      "signature schemes": [UNDEFINED-SIGNATURE(5)_UNDEFINED-HASH(9), UNDEFINED-SIGNATURE(6)_UNDEFINED-HASH(9), UNDEFINED-SIGNATURE(4)_UNDEFINED-HASH(9), ecdsa_secp256r1_sha256, ecdsa_secp384r1_sha384, ecdsa_secp521r1_sha512, ed25519, ed448, UNDEFINED-SIGNATURE(26)_UNDEFINED-HASH(8), UNDEFINED-SIGNATURE(27)_UNDEFINED-HASH(8), UNDEFINED-SIGNATURE(28)_UNDEFINED-HASH(8), rsa_pss_pss_sha256, rsa_pss_pss_sha384, rsa_pss_pss_sha512, rsa_pss_rsae_sha256, rsa_pss_rsae_sha384, rsa_pss_rsae_sha512, rsa_pkcs1_sha256, rsa_pkcs1_sha384, rsa_pkcs1_sha512]
+    },
+    "supported_versions (43)": {
+      "versions": [TLSv1.3]
+    },
+    "psk_key_exchange_modes (45)": {
+      "ke_modes": [psk_dhe_ke]
+    },
+    "key_share (51)": {
+      "client_shares": [  
+        {
+          "named group": UNDEFINED-NAMED-GROUP(4588)
+          "key_exchange": {
+            0000: CF 22 18 8A 6A 5B FF C3   3D A0 E2 63 35 40 8D 80  ."..j[..=..c5@..
+            0010: 83 B7 0F 26 49 D2 02 A4   33 BB 12 40 9C 1B B0 39  ...&I...3..@...9
+            0020: B2 38 EA 70 43 20 5A BF   B1 70 EE 16 0F E1 A6 89  .8.pC Z..p......
+            0030: D0 81 69 59 B5 04 8B 2A   18 55 7C 28 7F 19 09 B5  ..iY...*.U.(....
+            0040: B1 76 FB B0 10 12 AC 0E   15 93 66 E9 F5 C2 3B C3  .v........f...;.
+            0050: 4A 51 DA 4E B2 AB 59 B8   C0 7C 4B EA B8 1B 9A 6E  JQ.N..Y...K....n
+            0060: 22 0A 56 0A 49 40 79 77   52 EB 57 A8 EB 41 61 FB  ".V.I@ywR.W..Aa.
+            0070: 4A 18 1C 2C C7 A6 24 73   C0 B4 34 EC 22 C9 56 04  J..,..$s..4.".V.
+            0080: 38 82 42 28 A6 F9 CC CC   BB 3A EE 3C 15 51 18 2E  8.B(.....:.<.Q..
+            0090: 14 24 0D 09 15 1F 9E C6   9D CF 01 C0 61 58 73 9F  .$..........aXs.
+            00A0: F2 BC 4B 87 6A 5A 87 30   5C D0 6B AA 46 B0 76 67  ..K.jZ.0\.k.F.vg
+            00B0: 26 95 41 35 08 28 94 A5   5C 34 89 90 9E 24 29 3E  &.A5.(..\4...$)>
+            00C0: 15 4A BC BE 9A 4F 9A 4B   60 7E 53 90 90 22 6E 1F  .J...O.K`.S.."n.
+            00D0: 36 0F C3 72 7C 25 89 CA   03 74 C6 94 3A 27 1E 12  6..r.%...t..:'..
+            00E0: 5F D4 57 81 08 61 48 FB   DB 50 F7 B4 20 08 44 22  _.W..aH..P.. .D"
+            00F0: 42 FA 29 77 20 94 20 B4   70 C8 07 B6 89 F0 4A 5C  B.)w . .p.....J\
+            0100: 43 A8 2C 62 B6 F5 07 BC   8A 06 30 A9 51 97 37 78  C.,b......0.Q.7x
+            0110: 02 6D 14 55 98 48 69 44   32 C3 75 82 88 C9 62 76  .m.U.HiD2.u...bv
+            0120: B8 65 14 B0 B0 50 1C 5A   2E C6 B2 C1 F5 62 1A 7B  .e...P.Z.....b..
+            0130: 73 B2 1B 99 72 06 1A 54   FB 92 CD 81 41 B4 70 25  s...r..T....A.p%
+            0140: C9 B4 55 08 8E 1C 88 53   0A 19 7C 36 20 0F AA 4F  ..U....S...6 ..O
+            0150: 83 B6 46 4D 40 62 80 A7   A9 5D 8A C5 1B 40 B7 9C  ..FM@b...]...@..
+            0160: 22 4F 59 3C 72 B1 6A 05   7F A0 17 98 D2 C9 4C D0  "OY<r.j.......L.
+            0170: B8 43 41 A3 8A 35 80 F4   CC 41 2B F7 1B 91 33 99  .CA..5...A+...3.
+            0180: 52 67 59 A0 44 68 F8 B2   65 4D 9B AD F0 C3 9B A8  RgY.Dh..eM......
+            0190: A3 A5 2A F7 BC B4 EB 1C   01 83 B5 CA 52 0A A3 07  ..*.........R...
+            01A0: 43 32 A9 BA AE 18 69 48   79 72 6A B4 6A 0C 17 21  C2....iHyrj.j..!
+            01B0: 9B 56 9A 1A B0 9F 54 71   3A 5B F0 8D CB 22 5B 38  .V....Tq:[..."[8
+            01C0: 75 35 BC 35 26 BE 94 9B   BB 50 27 9A 2A 14 8F 13  u5.5&....P'.*...
+            01D0: A7 E8 10 21 DD 90 04 B8   5C 01 F8 A3 13 92 25 91  ...!....\.....%.
+            01E0: 54 C7 7D D4 79 72 6F E7   6C AC 91 12 4D 61 01 12  T...yro.l...Ma..
+            01F0: 80 38 40 BB 25 F1 85 2D   BB B9 70 12 AB 2A DE 00  .8@.%..-..p..*..
+            0200: 1B 35 0B 8E A6 4C 18 D4   61 B2 F2 8C 6E D1 E6 33  .5...L..a...n..3
+            0210: 2F F8 97 AA FC BB 7B 4A   1E D9 EA 17 11 01 3B DC  /......J......;.
+            0220: AA A0 87 E2 60 D6 B6 84   BD 79 35 58 83 08 87 58  ....`....y5X...X
+            0230: B7 A3 D5 04 EF 0A 0D C2   C5 0C 7D E7 CF 41 1A A2  .............A..
+            0240: 48 B7 7A B2 A6 4E 95 F2   89 82 3B AA 56 C1 9D D2  H.z..N....;.V...
+            0250: 69 4E 64 70 02 33 39 04   3E EA 9A CB CC 9B 61 B2  iNdp.39.>.....a.
+            0260: 45 7B 30 C8 72 7B 9F 58   C2 12 28 6B 93 0F 43 B2  E.0.r..X..(k..C.
+            0270: FE 51 C0 4B 75 C7 77 01   5C C9 59 76 06 00 A7 B9  .Q.Ku.w.\.Yv....
+            0280: 80 32 7A 42 5E AD A2 48   37 24 86 99 D5 70 28 B6  .2zB^..H7$...p(.
+            0290: 42 35 40 7D FA 69 5E 7D   C8 06 3A 2C 1D 8E 62 37  B5@..i^...:,..b7
+            02A0: A2 18 C1 E4 32 95 0B E6   67 C8 04 3A 01 91 0D 23  ....2...g..:...#
+            02B0: 2B AC 17 91 8B 09 4B C7   30 15 4B CD 4B 30 22 77  +.....K.0.K.K0"w
+            02C0: BC CE EA 5E E7 D0 1D FE   54 23 B4 C2 6B 62 C7 43  ...^....T#..kb.C
+            02D0: 80 1C 75 6C 31 90 6D 74   B0 1C 0C BF 7D B8 85 52  ..ul1.mt.......R
+            02E0: 10 89 42 16 7D 9B E0 CE   8A 73 2B 60 2B CA 51 AA  ..B......s+`+.Q.
+            02F0: 7B 82 27 88 A4 55 6A F0   65 50 27 28 A3 1D 82 82  ..'..Uj.eP'(....
+            0300: F8 14 21 88 B1 77 EB A3   41 F8 1A A8 8B 2B 08 1D  ..!..w..A....+..
+            0310: 46 4D D3 D9 38 C8 AC 7D   EB 37 36 5C 36 14 25 D2  FM..8....76\6.%.
+            0320: 24 31 65 C5 B6 D0 3F A1   80 7D 3A 33 C1 F1 8B AA  $1e...?...:3....
+            0330: 11 29 57 C3 7C 71 25 38   73 5E 2A C1 CE 93 B1 4F  .)W..q%8s^*....O
+            0340: 50 40 3A 9B BF 57 86 75   8D 43 69 89 0B 3A E5 66  P@:..W.u.Ci..:.f
+            0350: 12 0F CA 23 5B 68 CA DC   5B 1B DA F4 92 07 17 15  ...#[h..[.......
+            0360: F5 5B 02 55 61 7E 8C A3   9B 98 68 26 27 54 5F FB  .[.Ua.....h&'T_.
+            0370: 7C 01 78 64 96 C3 48 AD   27 79 55 DC AB 46 CA B5  ..xd..H.'yU..F..
+            0380: AC 31 82 C9 58 D4 83 55   C0 30 D2 42 58 6D 79 32  .1..X..U.0.BXmy2
+            0390: D8 A5 86 73 F8 7E 4F F3   0E 29 2C 16 27 7A 5D 92  ...s..O..),.'z].
+            03A0: C6 8E DE 08 75 46 51 3C   E7 11 63 D9 C0 86 62 48  ....uFQ<..c...bH
+            03B0: C0 B7 E4 7A 89 20 B5 D1   40 9D AB C6 C7 EB 32 C5  ...z. ..@.....2.
+            03C0: 6E 52 3A 3A C8 5B C9 82   8D 52 FB CE 99 74 A5 03  nR::.[...R...t..
+            03D0: 61 19 1C AA 82 44 48 2F   92 28 97 41 1B 6C 43 DA  a....DH/.(.A.lC.
+            03E0: A1 73 B7 A2 11 1B 49 AF   A3 27 C4 26 22 0A 92 A1  .s....I..'.&"...
+            03F0: CC A6 6D BD A6 40 CF 11   67 94 30 4E D1 9B B3 34  ..m..@..g.0N...4
+            0400: 49 A3 3B 09 88 A4 7A C3   B6 59 AD 30 B0 02 35 4A  I.;...z..Y.0..5J
+            0410: 27 7C 41 63 1F 99 B0 B7   B1 3A E6 2B CA F2 B3 43  '.Ac.....:.+...C
+            0420: 2A 40 40 C7 A6 3C 3D E0   64 D0 B3 CA 22 42 4A 35  *@@..<=.d..."BJ5
+            0430: 60 B6 29 58 28 F5 02 58   03 81 91 9E A6 84 54 45  `.)X(..X......TE
+            0440: 6B F3 85 B5 82 8C 9D B5   10 09 17 75 99 0C 67 5E  k..........u..g^
+            0450: 69 58 0D FC EB 76 C8 0A   B4 45 84 7C 99 D3 65 C7  iX...v...E....e.
+            0460: 1A 4E 20 3B 60 9E E9 8A   CD D7 15 05 BB C0 45 9C  .N ;`.........E.
+            0470: 51 23 98 5A 1D CC A0 28   E2 70 06 02 AF 43 B8 20  Q#.Z...(.p...C. 
+            0480: 4F A8 47 52 57 A5 42 A0   C8 C4 E2 58 13 4B 5C EA  O.GRW.B....X.K\.
+            0490: 22 4D BD 63 4F D8 14 A1   A2 C8 FE 3A 74 5E E8 3B  "M.cO......:t^.;
+            04A0: E7 38 A9 A1 2B 4D 3C 46   5E 85 2B 72 84 E2 8B 23  .8..+M<F^.+r...#
+            04B0: 05 9F B3 E2 42 C1 9C 50   F6 12 5B 07 10 FB 62 58  ....B..P..[...bX
+          }
+        },
+      ]
+    }
+  ]
+}
+)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.676 GMT|null:-1|Consumed extension: supported_versions
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.676 GMT|null:-1|Negotiated protocol version: TLSv1.3
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha512
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: dsa_sha256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: rsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: dsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha1
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.677 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha1
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: dsa_sha1
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: rsa_md5
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: dsa_sha256
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: rsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: dsa_sha224
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: dsa_sha1
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Ignore inactive signature scheme: rsa_md5
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.678 GMT|null:-1|Consumed extension: psk_key_exchange_modes
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Handling pre_shared_key absence.
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|no server name matchers, ignore server name indication
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Consumed extension: server_name
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unavailable extension: max_fragment_length
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unavailable extension: status_request
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Consumed extension: supported_groups
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Consumed extension: signature_algorithms
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unavailable extension: cookie
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unavailable extension: certificate_authorities
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unavailable extension: signature_algorithms_cert
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Ignore unsupported named group: UNDEFINED-NAMED-GROUP(4588)
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|Consumed extension: key_share
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.679 GMT|null:-1|use cipher suite TLS_AES_256_GCM_SHA384
+javax.net.ssl|ALL|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.681 GMT|null:-1|Invalidated session:  Session(1796904405656|SSL_NULL_WITH_NULL_NULL)
+javax.net.ssl|WARNING|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.682 GMT|null:-1|outbound has closed, ignore outbound application data
+javax.net.ssl|DEBUG|73|https-jsse-nio-8443-exec-1|2026-12-10 12:06:45.682 GMT|null:-1|WRITE: TLSv1.3 alert, length = 2
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_GCM_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_GCM_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.474 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_CBC_SHA256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_256_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_RSA_WITH_AES_128_CBC_SHA
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unsupported cipher suite: TLS_DHE_DSS_WITH_AES_128_CBC_SHA
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|READ: TLSv1 handshake, length = 224
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unknown or unsupported extension (
+"ec_point_formats (11)": {
+  0000: 03 00 01 02                                        ....
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.475 GMT|null:-1|Ignore unknown or unsupported extension (
+"session_ticket (35)": {
+  
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.476 GMT|null:-1|Ignore unknown or unsupported extension (
+"encrypt_then_mac (22)": {
+  
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.476 GMT|null:-1|Ignore unknown or unsupported extension (
+"extended_master_secret (23)": {
+  
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.476 GMT|null:-1|Consuming ClientHello handshake message (
+"ClientHello": {
+  "client version"      : "TLSv1.2",
+  "random"              : "5BEECB0DEFF07D94448CFCCB8A97E19203004B25B4E78E136A2EDB6537280FDE",
+  "session id"          : "188E00AF94B8491376C13C1D0102550ADA5805A0BDADC178B775DD0B236CD2EF",
+  "cipher suites"       : "[TLS_AES_256_GCM_SHA384(0x1302), TLS_CHACHA20_POLY1305_SHA256(0x1303), TLS_AES_128_GCM_SHA256(0x1301)]",
+  "compression methods" : "00",
+  "extensions"          : [
+    "server_name (0)": {
+      type=host_name (0), value=app
+    },
+    "ec_point_formats (11)": {
+      "formats": [uncompressed, ansiX962_compressed_prime, ansiX962_compressed_char2]
+    },
+    "supported_groups (10)": {
+      "named groups": [x25519]
+    },
+    "session_ticket (35)": {
+      <empty>
+    },
+    "encrypt_then_mac (22)": {
+      
+    },
+    "extended_master_secret (23)": {
+      <empty>
+    },
+    "signature_algorithms (13)": {
+      "signature schemes": [UNDEFINED-SIGNATURE(5)_UNDEFINED-HASH(9), UNDEFINED-SIGNATURE(6)_UNDEFINED-HASH(9), UNDEFINED-SIGNATURE(4)_UNDEFINED-HASH(9), ecdsa_secp256r1_sha256, ecdsa_secp384r1_sha384, ecdsa_secp521r1_sha512, ed25519, ed448, UNDEFINED-SIGNATURE(26)_UNDEFINED-HASH(8), UNDEFINED-SIGNATURE(27)_UNDEFINED-HASH(8), UNDEFINED-SIGNATURE(28)_UNDEFINED-HASH(8), rsa_pss_pss_sha256, rsa_pss_pss_sha384, rsa_pss_pss_sha512, rsa_pss_rsae_sha256, rsa_pss_rsae_sha384, rsa_pss_rsae_sha512, rsa_pkcs1_sha256, rsa_pkcs1_sha384, rsa_pkcs1_sha512]
+    },
+    "supported_versions (43)": {
+      "versions": [TLSv1.3]
+    },
+    "psk_key_exchange_modes (45)": {
+      "ke_modes": [psk_dhe_ke]
+    },
+    "key_share (51)": {
+      "client_shares": [  
+        {
+          "named group": x25519
+          "key_exchange": {
+            0000: FE F1 37 BB FC 79 E7 0D   7E 81 ED 91 94 DF 5D 7E  ..7..y........].
+            0010: EE 22 64 6E 77 BF 8C 8F   3B C2 EB 62 50 40 47 19  ."dnw...;..bP@G.
+          }
+        },
+      ]
+    }
+  ]
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.476 GMT|null:-1|Consumed extension: supported_versions
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Negotiated protocol version: TLSv1.3
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha512
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha1
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_pkcs1_sha1
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha1
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_md5
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha256
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: ecdsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha224
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: dsa_sha1
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Ignore inactive signature scheme: rsa_md5
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Consumed extension: psk_key_exchange_modes
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.477 GMT|null:-1|Handling pre_shared_key absence.
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|no server name matchers, ignore server name indication
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Consumed extension: server_name
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Ignore unavailable extension: max_fragment_length
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Ignore unavailable extension: status_request
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Consumed extension: supported_groups
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Consumed extension: signature_algorithms
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Ignore unavailable extension: cookie
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Ignore unavailable extension: certificate_authorities
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.478 GMT|null:-1|Ignore unavailable extension: signature_algorithms_cert
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.480 GMT|null:-1|Consumed extension: key_share
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.480 GMT|null:-1|Session initialized:  Session(1796904406480|SSL_NULL_WITH_NULL_NULL)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Ignore impact of unsupported extension: server_name
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Ignore unavailable extension: max_fragment_length
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Ignore unavailable extension: status_request
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Ignore impact of unsupported extension: supported_groups
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Ignore unavailable extension: application_layer_protocol_negotiation
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(5)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(6)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(4)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(26)_UNDEFINED-HASH(8)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(27)_UNDEFINED-HASH(8)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.481 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(28)_UNDEFINED-HASH(8)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: rsa_pkcs1_sha256
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: rsa_pkcs1_sha384
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: rsa_pkcs1_sha512
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(5)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(6)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(4)_UNDEFINED-HASH(9)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(26)_UNDEFINED-HASH(8)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(27)_UNDEFINED-HASH(8)
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Unsupported signature scheme: UNDEFINED-SIGNATURE(28)_UNDEFINED-HASH(8)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Populated with extension: signature_algorithms
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore impact of unsupported extension: supported_versions
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore unavailable extension: cookie
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore impact of unsupported extension: psk_key_exchange_modes
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore unavailable extension: certificate_authorities
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore unavailable extension: signature_algorithms_cert
+javax.net.ssl|WARNING|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.482 GMT|null:-1|Ignore impact of unsupported extension: key_share
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.483 GMT|null:-1|use cipher suite TLS_AES_256_GCM_SHA384
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.483 GMT|null:-1|Negotiating session:  Session(1796904406480|TLS_AES_256_GCM_SHA384)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.488 GMT|null:-1|Ignore, context unavailable extension: pre_shared_key
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.488 GMT|null:-1|Produced ServerHello handshake message (
+"ServerHello": {
+  "server version"      : "TLSv1.2",
+  "random"              : "9E9D2EEE67FDA83C10F6AB2BDA6F28E981BA665F4A5B021AB588E75B1BE26618",
+  "session id"          : "188E00AF94B8491376C13C1D0102550ADA5805A0BDADC178B775DD0B236CD2EF",
+  "cipher suite"        : "TLS_AES_256_GCM_SHA384(0x1302)",
+  "compression methods" : "00",
+  "extensions"          : [
+    "supported_versions (43)": {
+      "selected version": [TLSv1.3]
+    },
+    "key_share (51)": {
+      "server_share": {
+        "named group": x25519
+        "key_exchange": {
+          0000: EE 07 C5 BC D8 A6 3E 81   DE 00 45 61 C3 B8 C1 B3  ......>...Ea....
+          0010: 95 9A E2 33 35 94 F5 B6   A5 52 6E B7 78 E9 9C 18  ...35....Rn.x...
+        }
+      },
+    }
+  ]
+}
+)
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.492 GMT|null:-1|KeyLimit read side: algorithm = AES/GCM/NoPadding:KEYUPDATE
+countdown value = 137438953472
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|KeyLimit write side: algorithm = AES/GCM/NoPadding:KEYUPDATE
+countdown value = 137438953472
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|No expected server name indication response
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|Ignore, context unavailable extension: server_name
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|Ignore unavailable max_fragment_length extension
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|Ignore, context unavailable extension: max_fragment_length
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.493 GMT|null:-1|Ignore unavailable extension: application_layer_protocol_negotiation
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.494 GMT|null:-1|Ignore, context unavailable extension: application_layer_protocol_negotiation
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.494 GMT|null:-1|Produced EncryptedExtensions message (
+"EncryptedExtensions": [
+  "supported_groups (10)": {
+    "named groups": [x25519]
+  }
+]
+)
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|X509KeyManager class: sun.security.ssl.SunX509KeyManagerImpl
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|matching alias: app
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|Staping disabled or is a resumed session
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|Stapling is disabled for this connection
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|Ignore, context unavailable extension: status_request
+javax.net.ssl|ALL|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.495 GMT|null:-1|Stapling is disabled for this connection
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.496 GMT|null:-1|Ignore, context unavailable extension: status_request
+javax.net.ssl|DEBUG|83|https-jsse-nio-8443-exec-2|2026-12-10 12:06:46.496 GMT|null:-1|Produced server Certificate message (
+"Certificate": {
+  "certificate_request_context": "",
+  "certificate_list": [  
+  {
+    "certificate" : {
+      "version"            : "v3",
+      "serial number"      : "5c:ed:f5:eb:f9:fa:da:90:6c:6a:11:97:df:cb:52:7c:7d:bc:4f:f9",
+      "signature algorithm": "SHA256withECDSA",
+      "issuer"             : "CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST, O=java-pqc-lab",
+      "not before"         : "2026-12-10 09:21:47.000 GMT",
+      "not  after"         : "2027-03-10 09:21:47.000 GMT",
+      "subject"            : "CN=app, O=java-pqc-lab",
+      "subject public key" : "EC",
+      "extensions"         : [
+        {
+          ObjectId: 2.5.29.35 Criticality=false
+          AuthorityKeyIdentifier [
+          KeyIdentifier [
+          0000: 2F 98 62 E8 3B 2B DA 18   AA 1D 17 2F 35 DB 52 B5  /.b.;+...../5.R.
+          0010: D4 A6 B3 D7                                        ....
+          ]
+          ]
+        },
+        {
+          ObjectId: 2.5.29.19 Criticality=true
+          BasicConstraints:[
+            CA:false
+            PathLen: undefined
+          ]
+        },
+        {
+          ObjectId: 2.5.29.37 Criticality=false
+          ExtendedKeyUsages [
+            serverAuth
+          ]
+        },
+        {
+          ObjectId: 2.5.29.15 Criticality=true
+          KeyUsage [
+            DigitalSignature
+          ]
+        },
+        {
+          ObjectId: 2.5.29.17 Criticality=false
+          SubjectAlternativeName [
+            DNSName: app
+            DNSName: localhost
+            IPAddress: 127.0.0.1
+          ]
+        },
+        {
+          ObjectId: 2.5.29.14 Criticality=false
+          SubjectKeyIdentifier [
+          KeyIdentifier [
+          0000: 3D 40 2A AB 67 7B F3 16   21 51 E0 73 E9 C4 E6 7C  =@*.g...!Q.s....
+          0010: 28 DD 8C 74                                        (..t
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.365 GMT|null:-1|Ignore disabled signature scheme: dsa_sha1
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.365 GMT|null:-1|Ignore disabled signature scheme: rsa_md5
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.365 GMT|null:-1|Ignore disabled signature scheme: rsa_md5
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.365 GMT|null:-1|Ignore, context unavailable extension: cookie
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.366 GMT|null:-1|Ignore, context unavailable extension: renegotiation_info
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.367 GMT|null:-1|No session to resume.
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.367 GMT|null:-1|Ignore, context unavailable extension: pre_shared_key
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:47.367 GMT|null:-1|Produced ClientHello handshake message (
+"ClientHello": {
+  "client version"      : "TLSv1.2",
+  "random"              : "CE434C1CBABD467763F462A3DE5F5500F5E1FE3F4C4008714E2D540578BFDFAA",
+  "session id"          : "1A9A3313B48396D7D4EE3F02B834DF59832A551E3907F6E14AAA1DD2F2018CEE",
+  "cipher suites"       : "[TLS_AES_256_GCM_SHA384(0x1302), TLS_AES_128_GCM_SHA256(0x1301), TLS_CHACHA20_POLY1305_SHA256(0x1303), TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384(0xC02C), TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256(0xC02B), TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256(0xCCA9), TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384(0xC030), TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256(0xCCA8), TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256(0xC02F), TLS_DHE_RSA_WITH_AES_256_GCM_SHA384(0x009F), TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256(0xCCAA), TLS_DHE_DSS_WITH_AES_256_GCM_SHA384(0x00A3), TLS_DHE_RSA_WITH_AES_128_GCM_SHA256(0x009E), TLS_DHE_DSS_WITH_AES_128_GCM_SHA256(0x00A2), TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384(0xC024), TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384(0xC028), TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256(0xC023), TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256(0xC027), TLS_DHE_RSA_WITH_AES_256_CBC_SHA256(0x006B), TLS_DHE_DSS_WITH_AES_256_CBC_SHA256(0x006A), TLS_DHE_RSA_WITH_AES_128_CBC_SHA256(0x0067), TLS_DHE_DSS_WITH_AES_128_CBC_SHA256(0x0040), TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA(0xC00A), TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA(0xC014), TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA(0xC009), TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA(0xC013), TLS_DHE_RSA_WITH_AES_256_CBC_SHA(0x0039), TLS_DHE_DSS_WITH_AES_256_CBC_SHA(0x0038), TLS_DHE_RSA_WITH_AES_128_CBC_SHA(0x0033), TLS_DHE_DSS_WITH_AES_128_CBC_SHA(0x0032), TLS_EMPTY_RENEGOTIATION_INFO_SCSV(0x00FF)]",
+  "compression methods" : "00",
+  "extensions"          : [
+    "server_name (0)": {
+      type=host_name (0), value=upstream-compatible
+    },
+    "status_request (5)": {
+      "certificate status type": ocsp
+      "OCSP status request": {
+        "responder_id": <empty>
+        "request extensions": {
+          <empty>
+        }
+      }
+    },
+    "supported_groups (10)": {
+      "named groups": [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]
+    },
+    "ec_point_formats (11)": {
+      "formats": [uncompressed]
+    },
+    "status_request_v2 (17)": {
+      "cert status request": {
+        "certificate status type": ocsp_multi
+        "OCSP status request": {
+          "responder_id": <empty>
+          "request extensions": {
+            <empty>
+          }
+        }
+      }
+    },
+    "extended_master_secret (23)": {
+      <empty>
+    },
+    "session_ticket (35)": {
+      <empty>
+    },
+    "signature_algorithms (13)": {
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.269 GMT|null:-1|Ignore disabled signature scheme: dsa_sha1
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.269 GMT|null:-1|Ignore disabled signature scheme: rsa_md5
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.269 GMT|null:-1|Ignore disabled signature scheme: rsa_md5
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.269 GMT|null:-1|Ignore, context unavailable extension: cookie
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.270 GMT|null:-1|Ignore, context unavailable extension: renegotiation_info
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.270 GMT|null:-1|No session to resume.
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.270 GMT|null:-1|Ignore, context unavailable extension: pre_shared_key
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.271 GMT|null:-1|Produced ClientHello handshake message (
+"ClientHello": {
+  "client version"      : "TLSv1.2",
+  "random"              : "F1ADD4E21588096624B3B5E655E4216E3C7915747CBB865364E472719BD8679F",
+  "session id"          : "C0EB128DF6D5382F32CFC0F5D23F3743F52E41F62ED215BD3871B3BAC0E0F536",
+  "cipher suites"       : "[TLS_AES_256_GCM_SHA384(0x1302), TLS_AES_128_GCM_SHA256(0x1301), TLS_CHACHA20_POLY1305_SHA256(0x1303), TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384(0xC02C), TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256(0xC02B), TLS_ECDHE_ECDSA_WITH_CHACHA20_POLY1305_SHA256(0xCCA9), TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384(0xC030), TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305_SHA256(0xCCA8), TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256(0xC02F), TLS_DHE_RSA_WITH_AES_256_GCM_SHA384(0x009F), TLS_DHE_RSA_WITH_CHACHA20_POLY1305_SHA256(0xCCAA), TLS_DHE_DSS_WITH_AES_256_GCM_SHA384(0x00A3), TLS_DHE_RSA_WITH_AES_128_GCM_SHA256(0x009E), TLS_DHE_DSS_WITH_AES_128_GCM_SHA256(0x00A2), TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA384(0xC024), TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA384(0xC028), TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA256(0xC023), TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA256(0xC027), TLS_DHE_RSA_WITH_AES_256_CBC_SHA256(0x006B), TLS_DHE_DSS_WITH_AES_256_CBC_SHA256(0x006A), TLS_DHE_RSA_WITH_AES_128_CBC_SHA256(0x0067), TLS_DHE_DSS_WITH_AES_128_CBC_SHA256(0x0040), TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA(0xC00A), TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA(0xC014), TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA(0xC009), TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA(0xC013), TLS_DHE_RSA_WITH_AES_256_CBC_SHA(0x0039), TLS_DHE_DSS_WITH_AES_256_CBC_SHA(0x0038), TLS_DHE_RSA_WITH_AES_128_CBC_SHA(0x0033), TLS_DHE_DSS_WITH_AES_128_CBC_SHA(0x0032), TLS_EMPTY_RENEGOTIATION_INFO_SCSV(0x00FF)]",
+  "compression methods" : "00",
+  "extensions"          : [
+    "server_name (0)": {
+      type=host_name (0), value=upstream-hybrid-only
+    },
+    "status_request (5)": {
+      "certificate status type": ocsp
+      "OCSP status request": {
+        "responder_id": <empty>
+        "request extensions": {
+          <empty>
+        }
+      }
+    },
+    "supported_groups (10)": {
+      "named groups": [x25519, secp256r1, secp384r1, secp521r1, x448, ffdhe2048, ffdhe3072, ffdhe4096, ffdhe6144, ffdhe8192]
+    },
+    "ec_point_formats (11)": {
+      "formats": [uncompressed]
+    },
+    "status_request_v2 (17)": {
+      "cert status request": {
+        "certificate status type": ocsp_multi
+        "OCSP status request": {
+          "responder_id": <empty>
+          "request extensions": {
+            <empty>
+          }
+        }
+      }
+    },
+    "extended_master_secret (23)": {
+      <empty>
+    },
+    "session_ticket (35)": {
+      <empty>
+    },
+    "signature_algorithms (13)": {
+      "signature schemes": [ecdsa_secp256r1_sha256, ecdsa_secp384r1_sha384, ecdsa_secp521r1_sha512, ed25519, ed448, rsa_pss_rsae_sha256, rsa_pss_rsae_sha384, rsa_pss_rsae_sha512, rsa_pss_pss_sha256, rsa_pss_pss_sha384, rsa_pss_pss_sha512, rsa_pkcs1_sha256, rsa_pkcs1_sha384, rsa_pkcs1_sha512, dsa_sha256, ecdsa_sha224, rsa_sha224, dsa_sha224]
+    },
+    "supported_versions (43)": {
+      "versions": [TLSv1.3, TLSv1.2]
+    },
+    "psk_key_exchange_modes (45)": {
+      "ke_modes": [psk_dhe_ke]
+    },
+    "signature_algorithms_cert (50)": {
+      "signature schemes": [ecdsa_secp256r1_sha256, ecdsa_secp384r1_sha384, ecdsa_secp521r1_sha512, ed25519, ed448, rsa_pss_rsae_sha256, rsa_pss_rsae_sha384, rsa_pss_rsae_sha512, rsa_pss_pss_sha256, rsa_pss_pss_sha384, rsa_pss_pss_sha512, rsa_pkcs1_sha256, rsa_pkcs1_sha384, rsa_pkcs1_sha512, dsa_sha256, ecdsa_sha224, rsa_sha224, dsa_sha224, ecdsa_sha1, rsa_pkcs1_sha1, dsa_sha1]
+    },
+    "key_share (51)": {
+      "client_shares": [  
+        {
+          "named group": x25519
+          "key_exchange": {
+            0000: C4 18 8E 12 C0 31 74 12   6B 21 96 19 95 70 3B 72  .....1t.k!...p;r
+            0010: 0A 54 CC 6A D9 C2 1F 4F   B2 D5 8B 66 9C 90 F4 6C  .T.j...O...f...l
+          }
+        },
+        {
+          "named group": secp256r1
+          "key_exchange": {
+            0000: 04 D0 BB AE 83 5D 6F 7E   00 0F 10 BC 95 C8 D8 68  .....]o........h
+            0010: D5 87 D3 AB 2C 08 B1 0D   23 57 61 69 E8 D4 F8 41  ....,...#Wai...A
+            0020: 0C 32 83 3E AA B7 46 77   62 B2 71 2C FC 0B B4 FF  .2.>..Fwb.q,....
+            0030: 5F A8 1E 85 DA 1D AC F3   42 B6 43 27 6E 2B 77 E9  _.......B.C'n+w.
+            0040: 27 
+          }
+        },
+      ]
+    }
+  ]
+}
+)
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.271 GMT|null:-1|WRITE: TLSv1.3 handshake, length = 446
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.272 GMT|null:-1|READ: TLSv1.2 alert, length = 2
+javax.net.ssl|DEBUG|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.272 GMT|null:-1|Received alert message (
+"Alert": {
+  "level"      : "fatal",
+  "description": "handshake_failure"
+}
+)
+javax.net.ssl|ERROR|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.272 GMT|null:-1|Fatal (HANDSHAKE_FAILURE): Received fatal alert: handshake_failure (
+"throwable" : {
+  javax.net.ssl.SSLHandshakeException: (handshake_failure) Received fatal alert: handshake_failure
+  	at java.base/sun.security.ssl.Alert.createSSLException(Unknown Source)
+  	at java.base/sun.security.ssl.Alert.createSSLException(Unknown Source)
+  	at java.base/sun.security.ssl.TransportContext.fatal(Unknown Source)
+  	at java.base/sun.security.ssl.Alert$AlertConsumer.consume(Unknown Source)
+  	at java.base/sun.security.ssl.TransportContext.dispatch(Unknown Source)
+  	at java.base/sun.security.ssl.SSLTransport.decode(Unknown Source)
+  	at java.base/sun.security.ssl.SSLEngineImpl.decode(Unknown Source)
+  	at java.base/sun.security.ssl.SSLEngineImpl.readRecord(Unknown Source)
+  	at java.base/sun.security.ssl.SSLEngineImpl.unwrap(Unknown Source)
+  	at java.base/sun.security.ssl.SSLEngineImpl.unwrap(Unknown Source)
+  	at java.base/javax.net.ssl.SSLEngine.unwrap(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.unwrapBuffer(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader.processData(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SSLFlowDelegate$Reader$ReaderDownstreamPusher.run(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$LockingRestartableTask.run(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$CompleteRestartableTask.run(Unknown Source)
+  	at java.net.http/jdk.internal.net.http.common.SequentialScheduler$SchedulableTask.run(Unknown Source)
+  	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(Unknown Source)
+  	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(Unknown Source)
+  	at java.base/java.lang.Thread.run(Unknown Source)}
+
+)
+javax.net.ssl|ALL|44|HttpClient-1-Worker-0|2026-12-10 12:06:48.273 GMT|null:-1|Invalidated session:  Session(1796904408267|SSL_NULL_WITH_NULL_NULL)
+2026-12-10T12:06:48.274Z  WARN 1 --- [java-pqc-lab] [nio-8443-exec-6] c.e.pqclab.upstream.UpstreamService      : Upstream 'hybrid-only' (https://upstream-hybrid-only:8443/) failed: category=TLS_HANDSHAKE_FAILED, exception=javax.net.ssl.SSLHandshakeException, message=(handshake_failure) Received fatal alert: handshake_failure, rootCause=javax.net.ssl.SSLHandshakeException: (handshake_failure) Received fatal alert: handshake_failure
+javax.net.ssl|DEBUG|C3|https-jsse-nio-8443-exec-6|2026-12-10 12:06:48.276 GMT|null:-1|WRITE: TLSv1.3 application_data, length = 534
+javax.net.ssl|ALL|C3|https-jsse-nio-8443-exec-6|2026-12-10 12:06:48.276 GMT|null:-1|Closing outbound of SSLEngine
+javax.net.ssl|WARNING|C3|https-jsse-nio-8443-exec-6|2026-12-10 12:06:48.276 GMT|null:-1|outbound has closed, ignore outbound application data
+javax.net.ssl|DEBUG|C3|https-jsse-nio-8443-exec-6|2026-12-10 12:06:48.276 GMT|null:-1|WRITE: TLSv1.3 alert, length = 2

@@ -1,0 +1,191 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:O=java-pqc-lab, CN=upstream-compatible
+   i:O=java-pqc-lab, CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 10 09:21:47 2026 GMT; NotAfter: Mar 10 09:21:47 2027 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIICGTCCAb+gAwIBAgIUXO316/n62pBsahGX38tSfH28T/owCgYIKoZIzj0EAwIw
+SzEVMBMGA1UECgwMamF2YS1wcWMtbGFiMTIwMAYDVQQDDClqYXZhLXBxYy1sYWIg
+TE9DQUwgVEVTVCBDQSAtIERPIE5PVCBUUlVTVDAeFw0yNjEyMTAwOTIxNDdaFw0y
+NzAzMTAwOTIxNDdaMDUxFTATBgNVBAoMDGphdmEtcHFjLWxhYjEcMBoGA1UEAwwT
+dXBzdHJlYW0tY29tcGF0aWJsZTBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABLPa
+BJYA+wzkwayy9MZpAZfJ4y9lJ8CgzZQVDD11gGXGgIzQAjyQKiittow3ae9PAMW0
+86vHAv/3Cc8yKexKkIijgZYwgZMwDAYDVR0TAQH/BAIwADAOBgNVHQ8BAf8EBAMC
+B4AwEwYDVR0lBAwwCgYIKwYBBQUHAwEwHQYDVR0OBBYEFLVjC2AbNUieqH7vnViU
+dr2PCK8FMB8GA1UdIwQYMBaAFC+YYug7K9oYqh0XLzXbUrXUprPXMB4GA1UdEQQX
+MBWCE3Vwc3RyZWFtLWNvbXBhdGlibGUwCgYIKoZIzj0EAwIDSAAwRQIhANTaw71c
+3AqPgVNh44KYt0OaU+2NV7CFA9A0+yrW6tPsAiBf7HIbYlIGFBcLJIKu9FYiMncJ
+yDh04UbJ0n8VDMP55g==
+-----END CERTIFICATE-----
+subject=O=java-pqc-lab, CN=upstream-compatible
+issuer=O=java-pqc-lab, CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST
+---
+No client certificate CA names sent
+Peer signing digest: SHA256
+Peer signature type: ecdsa_secp256r1_sha256
+Negotiated TLS1.3 group: MLKEM768
+---
+SSL handshake has read 1968 bytes and written 1469 bytes
+Verification: OK
+Verified peername: upstream-compatible
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+Server public key is 256 bit
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 0 (ok)
+---
+HTTP/1.0 200 ok
+Content-type: text/html
+
+<HTML><BODY BGCOLOR="#ffffff">
+<pre>
+
+s_server -accept 9443 -cert /s/server.crt -key /s/server.key -tls1_3 -groups MLKEM768 -www -trace 
+This TLS version forbids renegotiation.
+Ciphers supported in s_server binary
+TLSv1.3    :TLS_AES_256_GCM_SHA384    TLSv1.3    :TLS_CHACHA20_POLY1305_SHA256 
+TLSv1.3    :TLS_AES_128_GCM_SHA256    TLSv1.2    :ECDHE-ECDSA-AES256-GCM-SHA384 
+TLSv1.2    :ECDHE-RSA-AES256-GCM-SHA384 TLSv1.2    :DHE-RSA-AES256-GCM-SHA384 
+TLSv1.2    :ECDHE-ECDSA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-RSA-CHACHA20-POLY1305 
+TLSv1.2    :DHE-RSA-CHACHA20-POLY1305 TLSv1.2    :ECDHE-ECDSA-AES128-GCM-SHA256 
+TLSv1.2    :ECDHE-RSA-AES128-GCM-SHA256 TLSv1.2    :DHE-RSA-AES128-GCM-SHA256 
+TLSv1.2    :ECDHE-ECDSA-AES256-SHA384 TLSv1.2    :ECDHE-RSA-AES256-SHA384   
+TLSv1.2    :DHE-RSA-AES256-SHA256     TLSv1.2    :ECDHE-ECDSA-AES128-SHA256 
+TLSv1.2    :ECDHE-RSA-AES128-SHA256   TLSv1.2    :DHE-RSA-AES128-SHA256     
+TLSv1.0    :ECDHE-ECDSA-AES256-SHA    TLSv1.0    :ECDHE-RSA-AES256-SHA      
+SSLv3      :DHE-RSA-AES256-SHA        TLSv1.0    :ECDHE-ECDSA-AES128-SHA    
+TLSv1.0    :ECDHE-RSA-AES128-SHA      SSLv3      :DHE-RSA-AES128-SHA        
+TLSv1.2    :RSA-PSK-AES256-GCM-SHA384 TLSv1.2    :DHE-PSK-AES256-GCM-SHA384 
+TLSv1.2    :RSA-PSK-CHACHA20-POLY1305 TLSv1.2    :DHE-PSK-CHACHA20-POLY1305 
+TLSv1.2    :ECDHE-PSK-CHACHA20-POLY1305 TLSv1.2    :AES256-GCM-SHA384         
+TLSv1.2    :PSK-AES256-GCM-SHA384     TLSv1.2    :PSK-CHACHA20-POLY1305     
+TLSv1.2    :RSA-PSK-AES128-GCM-SHA256 TLSv1.2    :DHE-PSK-AES128-GCM-SHA256 
+TLSv1.2    :AES128-GCM-SHA256         TLSv1.2    :PSK-AES128-GCM-SHA256     
+TLSv1.2    :AES256-SHA256             TLSv1.2    :AES128-SHA256             
+TLSv1.0    :ECDHE-PSK-AES256-CBC-SHA384 TLSv1.0    :ECDHE-PSK-AES256-CBC-SHA  
+SSLv3      :SRP-RSA-AES-256-CBC-SHA   SSLv3      :SRP-AES-256-CBC-SHA       
+TLSv1.0    :RSA-PSK-AES256-CBC-SHA384 TLSv1.0    :DHE-PSK-AES256-CBC-SHA384 
+SSLv3      :RSA-PSK-AES256-CBC-SHA    SSLv3      :DHE-PSK-AES256-CBC-SHA    
+SSLv3      :AES256-SHA                TLSv1.0    :PSK-AES256-CBC-SHA384     
+SSLv3      :PSK-AES256-CBC-SHA        TLSv1.0    :ECDHE-PSK-AES128-CBC-SHA256 
+TLSv1.0    :ECDHE-PSK-AES128-CBC-SHA  SSLv3      :SRP-RSA-AES-128-CBC-SHA   
+SSLv3      :SRP-AES-128-CBC-SHA       TLSv1.0    :RSA-PSK-AES128-CBC-SHA256 
+TLSv1.0    :DHE-PSK-AES128-CBC-SHA256 SSLv3      :RSA-PSK-AES128-CBC-SHA    
+SSLv3      :DHE-PSK-AES128-CBC-SHA    SSLv3      :AES128-SHA                
+TLSv1.0    :PSK-AES128-CBC-SHA256     SSLv3      :PSK-AES128-CBC-SHA        
+---
+Ciphers common between both SSL end points:
+TLS_AES_256_GCM_SHA384     TLS_CHACHA20_POLY1305_SHA256 TLS_AES_128_GCM_SHA256
+Signature Algorithms: id-ml-dsa-65:id-ml-dsa-87:id-ml-dsa-44:ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA512:ed25519:ed448:ecdsa_brainpoolP256r1_sha256:ecdsa_brainpoolP384r1_sha384:ecdsa_brainpoolP512r1_sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512
+Shared Signature Algorithms: id-ml-dsa-65:id-ml-dsa-87:id-ml-dsa-44:ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA512:ed25519:ed448:ecdsa_brainpoolP256r1_sha256:ecdsa_brainpoolP384r1_sha384:ecdsa_brainpoolP512r1_sha512:rsa_pss_pss_sha256:rsa_pss_pss_sha384:rsa_pss_pss_sha512:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512
+Supported groups: MLKEM768
+Shared groups: MLKEM768
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 9BE8470FB6A84F2713D8E0DDDC552BBBFA09D098B3C0D60B8AEA8141679EB688
+    Session-ID-ctx: 01000000
+    Resumption PSK: 40A768461B9A166620599B5F2B1B0AF9FB644C61002379CC795A206BF9C0F2CEF96CA847ADAE934476239EBBE2EC59CA
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    Start Time: 1796904723
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+   0 items in the session cache
+   0 client connects (SSL_connect())
+   0 client renegotiates (SSL_connect())
+   0 client connects that finished
+   1 server accepts (SSL_accept())
+   0 server renegotiates (SSL_accept())
+   1 server accepts that finished
+   0 session cache hits
+   0 session cache misses
+   0 session cache timeouts
+   0 callback cache hits
+   0 cache full overflows (128 allowed)
+---
+no client certificate available
+</pre></BODY></HTML>
+
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 3EF0252D5A5263EDADD7B3CCE454E1D43D770EBE50A19024844DE1A7E7D291DA
+    Session-ID-ctx: 
+    Resumption PSK: 45B325CFB250C805712BD88F1CB765CB3625E12155BB627B98FB789B59770B5B97477EA3E2606F54C4E582D1EB6FDF03
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - 99 22 81 55 83 fd e3 60-6f f9 1b 1d c4 fa 40 8f   .".U...`o.....@.
+    0010 - aa bc 71 79 09 25 4b 6c-fa 9c 23 0c 92 e7 86 bc   ..qy.%Kl..#.....
+    0020 - 5b c5 0b b3 70 f8 a7 8c-ad 5c d8 2d 59 f8 81 97   [...p....\.-Y...
+    0030 - 51 fa 31 2d b3 ed 25 2e-14 10 d1 16 1b 84 7e 24   Q.1-..%.......~$
+    0040 - fa 07 7f 7f 4a 57 08 72-e4 aa 51 c6 ba dd fc aa   ....JW.r..Q.....
+    0050 - 5b 96 5b 02 a0 2c 50 87-f1 74 be d0 ad 1e f1 23   [.[..,P..t.....#
+    0060 - 16 39 06 80 78 6d 8f f3-66 5c f2 63 58 5f 99 ce   .9..xm..f\.cX_..
+    0070 - a7 ac 44 47 f9 c3 4a 51-1b a9 9e c4 89 f5 44 a7   ..DG..JQ......D.
+    0080 - 32 36 fe ef b0 aa ea 93-66 69 56 e1 18 b5 91 96   26......fiV.....
+    0090 - 43 41 b0 fa 48 20 d2 f0-64 3f cb 1c 93 d8 b3 0e   CA..H ..d?......
+    00a0 - 6b e1 44 39 7c 14 f6 a0-28 3e 81 df 63 58 47 18   k.D9|...(>..cXG.
+    00b0 - 6d d5 c4 2a 71 b5 30 ef-0f a6 e6 16 5d d7 e3 a6   m..*q.0.....]...
+    00c0 - 24 f1 01 2b ba 40 c5 6d-33 70 44 65 10 65 61 6c   $..+.@.m3pDe.eal
+
+    Start Time: 1796904723
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+---
+Post-Handshake New Session Ticket arrived:
+SSL-Session:
+    Protocol  : TLSv1.3
+    Cipher    : TLS_AES_256_GCM_SHA384
+    Session-ID: 6342BD01ED7CB09FD620A85E442FF6174D7005747D3A0C206A99F9DE3541D947
+    Session-ID-ctx: 
+    Resumption PSK: 40A768461B9A166620599B5F2B1B0AF9FB644C61002379CC795A206BF9C0F2CEF96CA847ADAE934476239EBBE2EC59CA
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 7200 (seconds)
+    TLS session ticket:
+    0000 - 99 22 81 55 83 fd e3 60-6f f9 1b 1d c4 fa 40 8f   .".U...`o.....@.
+    0010 - 3e 94 25 4e a1 65 6d 16-12 a1 48 ca bd 57 11 4f   >.%N.em...H..W.O
+    0020 - a7 bb d7 3f e4 85 2a 5d-96 28 78 ad e3 66 d8 72   ...?..*].(x..f.r
+    0030 - e7 76 ab 73 d5 b4 1c 02-1f 0d 3d 18 97 a6 2c fb   .v.s......=...,.
+    0040 - a9 48 cb 37 45 fa 41 ce-89 8b 54 08 59 14 4b 36   .H.7E.A...T.Y.K6
+    0050 - b0 fa 6f 76 f0 13 cb 85-ea e2 26 3c 8e e2 59 db   ..ov......&<..Y.
+    0060 - e3 ce f2 6e 45 02 e7 f7-6e 0f 8d e1 bd eb 0c b1   ...nE...n.......
+    0070 - d4 9a 05 b9 39 ce 8a 11-92 bc 25 ff 41 74 87 87   ....9.....%.At..
+    0080 - 61 ed 85 86 76 86 ca a7-05 75 81 f1 21 40 84 98   a...v....u..!@..
+    0090 - 99 9c 05 8b b2 48 8e c3-98 6f fc 3c 25 56 06 4f   .....H...o.<%V.O
+    00a0 - 55 f5 80 37 22 12 62 a2-bc bb dd bd 9f e4 43 0b   U..7".b.......C.
+    00b0 - d5 1b 82 c0 82 03 5e ed-6a e2 c6 00 30 e9 99 6c   ......^.j...0..l
+    00c0 - 5b 7d 9c ac 1a fc 6c 1c-2a 03 7b cd e2 2a fd 78   [}....l.*.{..*.x
+
+    Start Time: 1796904723
+    Timeout   : 7200 (sec)
+    Verify return code: 0 (ok)
+    Extended master secret: no
+    Max Early Data: 0
+---
+read R BLOCK
+closed

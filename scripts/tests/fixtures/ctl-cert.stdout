@@ -1,0 +1,27 @@
+CONNECTED(00000004)
+---
+Certificate chain
+ 0 s:O=java-pqc-lab, CN=app
+   i:O=java-pqc-lab, CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 10 09:21:47 2026 GMT; NotAfter: Mar 10 09:21:47 2027 GMT
+ 1 s:O=java-pqc-lab, CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST
+   i:O=java-pqc-lab, CN=java-pqc-lab LOCAL TEST CA - DO NOT TRUST
+   a:PKEY: EC, (prime256v1); sigalg: ecdsa-with-SHA256
+   v:NotBefore: Dec 10 09:21:46 2026 GMT; NotAfter: Dec 10 09:21:46 2027 GMT
+---
+no peer certificate available
+---
+No client certificate CA names sent
+Peer Temp Key: X25519, 253 bits
+---
+SSL handshake has read 1387 bytes and written 1470 bytes
+Verification error: hostname mismatch
+---
+New, TLSv1.3, Cipher is TLS_AES_256_GCM_SHA384
+Protocol: TLSv1.3
+This TLS version forbids renegotiation.
+No ALPN negotiated
+Early data was not sent
+Verify return code: 62 (hostname mismatch)
+---

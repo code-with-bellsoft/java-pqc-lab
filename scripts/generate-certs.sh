@@ -3,6 +3,7 @@
 #
 #   scripts/generate-certs.sh           # generate if certs/ is not yet populated
 #   scripts/generate-certs.sh --force   # wipe and regenerate everything
+#   CERTS_DIR=<dir> scripts/generate-certs.sh   # separate PKI for an isolated run
 #
 # Everything produced here is for local testing only: a throw-away CA, ECDSA
 # P-256 server certificates and randomly generated keystore passwords.
@@ -48,8 +49,12 @@ fi
 command -v docker >/dev/null || die "docker is required"
 if ! docker image inspect "${OPENSSL_IMAGE}" >/dev/null 2>&1; then
   log "building ${OPENSSL_IMAGE}"
-  docker build -q -f "${ROOT_DIR}/docker/openssl.Dockerfile" -t "${OPENSSL_IMAGE}" "${ROOT_DIR}/docker" >/dev/null
+  docker build -q -f "${ROOT_DIR_DOCKER}/docker/openssl.Dockerfile" -t "${OPENSSL_IMAGE}" "${ROOT_DIR_DOCKER}/docker" >/dev/null
 fi
+# Pin the image by ID for every step below and record it in the marker, so a
+# run can verify that PKI, peers and client used the same OpenSSL build.
+OPENSSL_IMAGE_ID=$(docker image inspect -f '{{.Id}}' "${OPENSSL_IMAGE}")
+log "using OpenSSL image ${OPENSSL_IMAGE} (${OPENSSL_IMAGE_ID})"
 
 mkdir -p "${CERTS_DIR}"
 # Remove previous output (everything except the placeholder file kept in Git).
@@ -62,7 +67,7 @@ HOST_UID="$(id -u)"; HOST_GID="$(id -g)"
 log "generating CA and server certificates (OpenSSL container)"
 docker run --rm -i --user 0:0 -v "${CERTS_MOUNT}" -w /work \
   -e CA_DAYS="${CA_DAYS}" -e LEAF_DAYS="${LEAF_DAYS}" \
-  "${OPENSSL_IMAGE}" sh -eu -s <<'EOS'
+  "${OPENSSL_IMAGE_ID}" sh -eu -s <<'EOS'
 umask 077
 mkdir -p ca app upstream-compatible upstream-hybrid-only
 
@@ -126,7 +131,7 @@ log "applying ownership and permissions"
 docker run --rm -i --user 0:0 -v "${CERTS_MOUNT}" -w /work \
   -e HOST_UID="${HOST_UID}" -e HOST_GID="${HOST_GID}" \
   -e APP_GID="${APP_GID}" -e OPENSSL_GID="${OPENSSL_GID}" \
-  "${OPENSSL_IMAGE}" sh -eu -s <<'EOS'
+  "${OPENSSL_IMAGE_ID}" sh -eu -s <<'EOS'
 chown -R "$HOST_UID:$HOST_GID" ca app upstream-compatible upstream-hybrid-only 2>/dev/null \
   || echo "warning: chown not supported on this bind mount" >&2
 chmod 0755 ca app upstream-compatible upstream-hybrid-only
@@ -140,5 +145,6 @@ chgrp "$OPENSSL_GID" upstream-compatible/server.key upstream-hybrid-only/server.
 chmod 0640           upstream-compatible/server.key upstream-hybrid-only/server.key
 EOS
 
-date -u +%Y-%m-%dT%H:%M:%SZ > "${marker}"
-log "certificates written to certs/ (LOCAL TESTING ONLY)"
+printf 'generated=%s\nopenssl_image=%s\nopenssl_image_id=%s\n' \
+  "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "${OPENSSL_IMAGE}" "${OPENSSL_IMAGE_ID}" > "${marker}"
+log "certificates written to ${CERTS_DIR} (LOCAL TESTING ONLY)"

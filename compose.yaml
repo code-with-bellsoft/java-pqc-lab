@@ -5,6 +5,10 @@
 #   docker compose run --rm openssl-client …  # on-demand OpenSSL test client
 #   docker compose down                       # stop and remove everything
 #
+# Isolation: separate runs can use separate values for COMPOSE_PROJECT_NAME
+# (overrides the name below), APP_HOST_PORT, APP_IMAGE_TAG, OPENSSL_IMAGE and
+# LAB_CERTS_DIR (set from CERTS_DIR by scripts/lib.sh).
+#
 # Readiness checks only look for a LISTEN socket on 8443 in /proc/net/tcp*;
 # they open no connection, so they need no curl/OpenSSL in the hardened image
 # and add no handshakes to the upstream servers' trace logs. End-to-end
@@ -45,8 +49,8 @@ services:
       UPSTREAM_COMPATIBLE_URL: https://upstream-compatible:8443/
       UPSTREAM_HYBRID_ONLY_URL: https://upstream-hybrid-only:8443/
     volumes:
-      - ./certs/app/app.p12:/certs/app.p12:ro
-      - ./certs/app/truststore.p12:/certs/truststore.p12:ro
+      - ${LAB_CERTS_DIR:-./certs}/app/app.p12:/certs/app.p12:ro
+      - ${LAB_CERTS_DIR:-./certs}/app/truststore.p12:/certs/truststore.p12:ro
     secrets:
       - keystore-password
       - truststore-password
@@ -64,7 +68,7 @@ services:
     build:
       context: docker
       dockerfile: openssl.Dockerfile
-    image: java-pqc-lab/openssl:local
+    image: ${OPENSSL_IMAGE:-java-pqc-lab/openssl:local}
     <<: *hardening
     command: >-
       stdbuf -oL -eL openssl s_server -accept 8443
@@ -72,13 +76,13 @@ services:
       -tls1_3 -groups ${UPSTREAM_COMPATIBLE_GROUPS:-X25519MLKEM768:X25519}
       -www -trace
     volumes:
-      - ./certs/upstream-compatible/server.crt:/certs/server.crt:ro
-      - ./certs/upstream-compatible/server.key:/certs/server.key:ro
+      - ${LAB_CERTS_DIR:-./certs}/upstream-compatible/server.crt:/certs/server.crt:ro
+      - ${LAB_CERTS_DIR:-./certs}/upstream-compatible/server.key:/certs/server.key:ro
     healthcheck: *listening-8443
 
   # TLS 1.3 server that only accepts the hybrid X25519MLKEM768 group.
   upstream-hybrid-only:
-    image: java-pqc-lab/openssl:local
+    image: ${OPENSSL_IMAGE:-java-pqc-lab/openssl:local}
     pull_policy: never
     <<: *hardening
     command: >-
@@ -87,25 +91,25 @@ services:
       -tls1_3 -groups ${UPSTREAM_HYBRID_ONLY_GROUPS:-X25519MLKEM768}
       -www -trace
     volumes:
-      - ./certs/upstream-hybrid-only/server.crt:/certs/server.crt:ro
-      - ./certs/upstream-hybrid-only/server.key:/certs/server.key:ro
+      - ${LAB_CERTS_DIR:-./certs}/upstream-hybrid-only/server.crt:/certs/server.crt:ro
+      - ${LAB_CERTS_DIR:-./certs}/upstream-hybrid-only/server.key:/certs/server.key:ro
     healthcheck: *listening-8443
 
   # Independent TLS test client, run on demand:
   #   docker compose run --rm openssl-client openssl s_client -connect app:8443 ...
   openssl-client:
-    image: java-pqc-lab/openssl:local
+    image: ${OPENSSL_IMAGE:-java-pqc-lab/openssl:local}
     pull_policy: never
     profiles: [tools]
     <<: *hardening
     tmpfs:
       - /tmp:size=16m
     volumes:
-      - ./certs/ca/ca.crt:/certs/ca.crt:ro
+      - ${LAB_CERTS_DIR:-./certs}/ca/ca.crt:/certs/ca.crt:ro
     command: ["openssl", "version", "-a"]
 
 secrets:
   keystore-password:
-    file: ./certs/app/keystore-password
+    file: ${LAB_CERTS_DIR:-./certs}/app/keystore-password
   truststore-password:
-    file: ./certs/app/truststore-password
+    file: ${LAB_CERTS_DIR:-./certs}/app/truststore-password

@@ -18,8 +18,8 @@ class CryptoController {
 
     private final CryptoDiagnostics diagnostics;
 
-    CryptoController(HttpClient upstreamHttpClient) {
-        this.diagnostics = new CryptoDiagnostics(AlgorithmLookup.jca(), upstreamHttpClient);
+    CryptoController(HttpClient upstreamHttpClient, InboundTlsPolicy inboundTlsPolicy) {
+        this.diagnostics = new CryptoDiagnostics(AlgorithmLookup.jca(), upstreamHttpClient, inboundTlsPolicy);
     }
 
     @GetMapping("/api/crypto")

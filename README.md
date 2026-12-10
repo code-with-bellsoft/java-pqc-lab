@@ -53,13 +53,14 @@ separate from the Java image. The upstream ports are not published on the host.
 ## Algorithm availability is not hybrid TLS support
 
 This baseline was chosen to show the difference clearly. The selected JRE
-(`21.0.13.1+5`) **does** provide ML-KEM and ML-DSA through JCA (SunJCE), but
-its TLS stack has **no** `X25519MLKEM768` named group:
+(`21.0.13.1+5`) **does** provide ML-KEM and ML-DSA through JCA (ML-KEM from
+the `SunJCE` provider, ML-DSA from the `SUN` provider, as `/api/crypto`
+reports), but its TLS stack has **no** `X25519MLKEM768` named group:
 
 | Layer | Question | Baseline answer | Where to look |
 |---|---|---|---|
 | available | Can JCA create an ML-KEM key pair? | **yes** (SunJCE) | `/api/crypto` → `algorithmAvailability` |
-| configured | Which groups does JSSE enable for TLS? | x25519, secp256r1/384r1/521r1, x448, ffdhe2048–8192 — **no hybrid** | `/api/crypto` → `tlsConfiguration.*NamedGroups` |
+| configured | Which groups does JSSE enable for TLS? | x25519, secp256r1/384r1/521r1, x448, ffdhe2048–8192 — **no hybrid** | `/api/crypto` → `tlsConfiguration.*NamedGroups` (outbound) and `tlsConfiguration.inboundServer` (the Tomcat listener's own `SSLContext`) |
 | negotiated | Which group did a connection use? | x25519 | handshake trace only (see below) |
 
 * Having `KeyPairGenerator.getInstance("ML-KEM")` succeed does not mean the TLS
@@ -92,8 +93,11 @@ As a positive control for the probe, `jre-25-nonroot-musl` (25.0.5.1) reports
 **Why OpenSSL is not installed in the Java image:** the experiment is about
 what the JVM's own TLS stack can do. Adding OpenSSL (or curl) would grow the
 attack surface of the hardened image. It would also blur which component
-handled TLS. The app image contains only the JRE and the JAR, and
-`run-all-tests.sh` checks that no `openssl` binary or `libssl` exists in it.
+handled TLS. The app image contains only the JRE and the JAR.
+`run-all-tests.sh` exports the whole image filesystem (`docker export`, so no
+runtime permission limits apply). It fails if the listing is incomplete or
+contains an `openssl` binary, `libssl`, `libcrypto` or Tomcat Native
+(`tcnative`).
 
 ## Versions (all verified to exist, pinned)
 
@@ -124,8 +128,11 @@ scripts/generate-certs.sh    local CA, server certs, PKCS12 keystore/truststore
 scripts/verify-tls.sh        inbound tests A/B/C + classifier controls
 scripts/verify-upstream.sh   outbound tests + OpenSSL controls
 scripts/run-all-tests.sh     everything, with summary and exit status
-scripts/lib.sh               shared helpers (trace parser, checks)
+scripts/lib.sh               shared helpers (trace parser, evidence checks, required check IDs)
 scripts/expectations/baseline.env   expected outcomes for this baseline
+scripts/tests/test-harness.sh            harness regression tests on saved traces (no Docker)
+scripts/tests/test-runner-integration.sh runner regression tests (Docker, isolated projects)
+scripts/tests/fixtures/      real and minimally edited traces used by the tests (see its README)
 src/main/java/...            HelloController, upstream/*, crypto/*
 certs/, results/             generated, Git-ignored
 ```
@@ -136,8 +143,27 @@ Requirements: Docker with the Compose plugin, and bash (Linux, macOS, or Git
 Bash/WSL on Windows). No local Java, Maven or OpenSSL is needed.
 
 ```bash
-./scripts/run-all-tests.sh          # certs + build + start + verify (lab keeps running)
-./scripts/run-all-tests.sh --down   # same, then stop and remove the containers
+./scripts/run-all-tests.sh          # build + certs + start + verify (lab keeps running)
+./scripts/run-all-tests.sh --down   # same, then remove this run's containers and network
+```
+
+Separate runs can be isolated from each other, and from a lab you keep
+running, through environment variables:
+
+```bash
+COMPOSE_PROJECT_NAME=pqc-review APP_HOST_PORT=18443 APP_IMAGE_TAG=java21-review \
+OPENSSL_IMAGE=java-pqc-lab/openssl:review CERTS_DIR="$PWD/results/review-certs" \
+RESULTS_ROOT="$PWD/results/review" ./scripts/run-all-tests.sh --down
+```
+
+`--down` runs `docker compose down --remove-orphans` for that project only,
+also when the run aborts early. Images are kept.
+
+Harness regression tests:
+
+```bash
+./scripts/tests/test-harness.sh            # parser/evidence/completeness tests on fixtures (seconds)
+./scripts/tests/test-runner-integration.sh # aborted phases, --down cleanup, concurrent connections (minutes)
 ```
 
 Step by step:
@@ -145,7 +171,8 @@ Step by step:
 ```bash
 ./scripts/generate-certs.sh          # once; --force to regenerate
 docker compose build                 # runs the Maven unit tests on Liberica JDK 21
-docker compose up -d --wait          # app + both upstreams
+APP_JAVA_TOOL_OPTIONS=-Djavax.net.debug=ssl:handshake \
+  docker compose up -d --wait        # app + both upstreams; JSSE debug is rejection evidence
 ./scripts/verify-tls.sh
 ./scripts/verify-upstream.sh
 ```
@@ -328,7 +355,9 @@ ServerHello).
    extension_type=supported_groups(10), length=22
      ecdh_x25519 (29)  secp256r1 (P-256) (23)  ...  ffdhe8192 (260)     <- no X25519MLKEM768 (4588)
    ```
-3. **Java TLS debugging** (off by default; never leave it on):
+3. **Java TLS debugging** (off by default in `compose.yaml`; `run-all-tests.sh`
+   turns it on for its own run because the Java server's record of a
+   rejection is part of the evidence; never use it in production):
    ```bash
    APP_JAVA_TOOL_OPTIONS=-Djavax.net.debug=ssl:handshake docker compose up -d --no-deps --force-recreate app
    docker compose logs -f app | grep -E '"named groups"|"named group"|Fatal'
@@ -339,59 +368,118 @@ ServerHello).
    point 0x11EC), followed by
    `Fatal (UNEXPECTED_MESSAGE): Unexpected key_share extension in HelloRetryRequest`.
 
-The scripts automate (1) and (2). `scripts/lib.sh:parse_trace` turns every
-trace into one line per handshake:
-`offered=…|key_shares=…|selected=…|alert=…`. The checks require that the
-ServerHello group and the summary line agree.
+The scripts automate all three. `scripts/lib.sh:parse_trace` turns every
+trace into one line per **connection**:
+`random=…|offered=…|key_shares=…|hrr=…|retry_key_shares=…|retry_random=…|selected=…|alert=…|finished=…|reasons=…`.
+A HelloRetryRequest (a ServerHello carrying the fixed RFC 8446 random) is
+recorded as `hrr` and never as a selection. The second ClientHello after it
+(same random) belongs to the same connection. `selected` comes from the
+final ServerHello only. The checks require that the ServerHello group and
+the summary line agree and that both Finished messages were seen. They
+compare exact group names. Categories (`classical`, `hybrid`) accept only
+recognised group names, so standalone `MLKEM768` or an unknown code point is
+neither.
 
 ## Automated verification
 
-`./scripts/run-all-tests.sh` checks prerequisites, generates the certificates
-if needed (and regenerates them if they expire within 24 h), builds the images
-(which runs the unit tests), starts the stack, waits for readiness, and then
-runs:
+`./scripts/run-all-tests.sh` checks prerequisites, builds the images (which
+runs the unit tests; the complete build output is kept in `build.log`),
+generates the certificates with the **same OpenSSL image ID** that the peers
+and the client use (and regenerates them if they were made with another image
+or expire within 24 h), starts the stack, waits for readiness, and then runs:
 
-* **Environment:** nonroot uid, no OpenSSL in the app image, JSSE connector in
-  the Tomcat log
-* **`/api/hello`, `/api/crypto`:** lab-only warning, Java feature version, no
-  hybrid group enabled for HttpClient, no claim about the negotiated group
-* `verify-tls.sh` and `verify-upstream.sh`
+* **Environment:** verified readiness, nonroot uid, whole-image inventory
+  without OpenSSL/libcrypto/Tomcat Native, JSSE connector in the Tomcat log,
+  one OpenSSL image ID for PKI, peers and client, with the expected version
+* **`/api/hello`, `/api/crypto`:** lab-only warning, exact Java runtime
+  version, ML-KEM lookup through `SunJCE`, no hybrid group enabled for
+  HttpClient or for the inbound Tomcat listener, no claim about the negotiated
+  group
+* `verify-tls.sh` and `verify-upstream.sh`. Both always run, even if the first fails.
 
-It prints a summary and exits non-zero if any check fails. Raw output for each
-check is kept in `results/run-<timestamp>/`: `*.stdout.txt` (s_client summary
-and HTTP), `*.trace.txt` (decoded handshake), `*.parsed.txt`,
-`*.upstream-trace.txt` (server-side view of the Java client) and
-`*.app-log.txt`.
+**Exit status.** `scripts/lib.sh` lists the required check IDs (23 for the
+baseline). The run passes only if every one of them has **exactly one** PASS
+row and there is no FAIL row and no unexpected or duplicate ID. The runner
+section must also have completed and both phases must have exited normally.
+Otherwise the run fails, and `verdict.txt` names the missing checks and how
+each phase ended (`completed`, `failed-checks`, `aborted(exit n)`, `not-run`).
+
+Raw output for each run is kept in `results/run-<timestamp>/`:
+`summary.tsv`, `verdict.txt`, `phases.tsv`, `versions.txt` (Docker, Compose,
+image IDs, OpenSSL version, Java runtime and providers), `build.log` and
+`<phase>.stderr.log`. Per check there are `*.stdout.txt` (s_client summary and HTTP),
+`*.trace.txt` (decoded handshake), `*.parsed.txt`, `*.evidence.txt`,
+`*.server-trace.txt` / `*.upstream-trace.txt` (the OpenSSL peer's own log),
+`*.server-evidence.txt` (the Java server's JSSE events for that connection)
+and `*.app-log.txt`.
+
+**Time limits.** `TEST_TIMEOUT` (15 s) bounds each OpenSSL command inside its
+container (exit 124). `PROBE_WALL_TIMEOUT` (60 s) bounds each whole probe on
+the host, including Docker container start-up. Readiness has an overall
+deadline (`READY_TIMEOUT`, 90 s), and no attempt starts after it. Peer-log
+evidence is awaited for at most `EVIDENCE_TIMEOUT` (15 s).
 
 Expected and verified baseline results:
 
-| Test | Expected | Verified group / alert |
+| Test | Expected | Verified group / alert and evidence |
 |---|---|---|
-| OpenSSL default client → Java | success, classical | `x25519` (client offered X25519MLKEM768 + x25519 shares) |
-| OpenSSL hybrid-only client → Java | handshake failure | Java sends fatal `unexpected_message(10)`, no ServerHello |
-| OpenSSL X25519-only client → Java | success, X25519 | `x25519` |
-| Java → compatible upstream | success, classical | `x25519`; Java offered only classical groups |
-| Java → hybrid-only upstream | handshake failure, HTTP 502 | server sends `handshake_failure(40)`; app returns 502 `TLS_HANDSHAKE_FAILED` |
-| OpenSSL hybrid client → hybrid-only upstream | success, X25519MLKEM768 | `X25519MLKEM768`, HTTP 200 |
-| OpenSSL classical client → hybrid-only upstream | handshake failure | server sends `handshake_failure(40)` |
+| OpenSSL default client → Java | success, `x25519` | `x25519` (client offered X25519MLKEM768 + x25519 shares) |
+| OpenSSL hybrid-only client → Java | group mismatch | Java sends fatal `unexpected_message(10)`, no ServerHello. The JSSE log of that connection shows `UNDEFINED-NAMED-GROUP(4588)` and the HelloRetryRequest group-selection fatal. |
+| OpenSSL X25519-only client → Java | success, `x25519` | `x25519` |
+| Java → compatible upstream | success, `x25519` | `x25519`; Java offered only classical groups |
+| Java → hybrid-only upstream | group mismatch, HTTP 502 | upstream logs `no suitable key share`, sends `handshake_failure(40)`; app returns 502 `TLS_HANDSHAKE_FAILED` |
+| OpenSSL hybrid client → hybrid-only upstream | success, `X25519MLKEM768` | `X25519MLKEM768`, HTTP 200 |
+| OpenSSL classical client → hybrid-only upstream | group mismatch | upstream logs `no suitable key share`, sends `handshake_failure(40)` |
 
-**How "expected failure" is decided.** A rejection counts as a pass only when
-the server answered the ClientHello with a **fatal alert and no ServerHello**.
-That outcome is kept apart from `DNS_ERROR`, `CONNECTION_REFUSED`,
-`CERT_ERROR`, `TIMEOUT` (exit 124 from `timeout`) and `UNKNOWN`. The suite
-proves this by provoking each of those failures in four classifier controls
-(`ctl-*`). A non-zero exit code on its own is never taken as evidence.
+**How an expected rejection is decided.** A fatal alert before any
+ServerHello is classified as a generic `HANDSHAKE_REJECTED`. The alert alone
+does not say why. `reject:group-mismatch` passes only if **all** of these hold:
+
+1. The observed offer (from the trace) and the peer's **effective** group
+   policy are both known and disjoint. For the OpenSSL peers the policy is the
+   `-groups` argument of the running container. For the Java server it is the
+   named groups of an `SSLEngine` built from the `SSLContext` that Tomcat
+   initialised for the connector (`/api/crypto` → `tlsConfiguration.inboundServer`).
+   That value is valid only while Tomcat's own `groups` attribute is unset.
+2. There was no final ServerHello and no HelloRetryRequest.
+3. The **rejecting server recorded the reason for that same connection**,
+   matched by ClientHello random:
+   * OpenSSL: reason `no suitable key share` and a `handshake_failure` or
+     `insufficient_security` alert, which the client must have received.
+   * Java 21 JSSE (`-Djavax.net.debug=ssl:handshake`): the client's groups are
+     unknown to JSSE or outside its policy, and each key share is logged as
+     `Ignore unsupported named group`. JSSE then fails to choose a group for a
+     HelloRetryRequest (`Fatal (UNEXPECTED_MESSAGE): Unexpected key_share
+     extension in HelloRetryRequest` from `KeyShareExtension$HRRKeyShareProducer`).
+     No ServerHello was produced, and the client received exactly that alert.
+
+An unrelated alert, missing or unreadable server evidence, a nonempty
+intersection, or a peer connection that cannot be attributed fails the check.
+`DNS_ERROR`, `CONNECTION_REFUSED`, `CERT_ERROR`, `TIMEOUT` and `UNKNOWN` stay
+separate. The suite provokes each of them in four classifier controls (`ctl-*`).
+A non-zero exit code on its own is never taken as evidence.
 
 The Java 21 server signals "no common group" with `unexpected_message`, not
-`handshake_failure`, which is why the check is based on protocol state rather
-than one specific alert. The alert actually received is recorded for every
-test.
+the `handshake_failure` that the TLS 1.3 specification asks for. That is why
+the Java side is judged on its own debug events and not on the alert code.
+
+**Attribution of peer logs.** Before each check against an upstream, the
+upstream is replaced by a fresh container. Its image ID and IP address are
+verified to be unchanged. Its log must then contain exactly one connection,
+with the ClientHello random of the connection under test. For Java → upstream
+calls, that random must appear as a `Produced ClientHello` in the app's JSSE
+log. More than one connection fails as `AMBIGUOUS_EVIDENCE`, and a log read
+error fails the check. Inbound JSSE evidence is selected by ClientHello random
+and thread, so other connections to the app are excluded.
 
 **Reusing the checks.** The expected outcomes are in
 `scripts/expectations/baseline.env`
-(`success:<classical|hybrid|any|group>` or `reject`). A later experiment adds
-a sibling file and runs `EXPECTATIONS=<name> ./scripts/run-all-tests.sh`. The
-runtime image is a build argument:
+(`success:<group|classical|hybrid|any>` or `reject:group-mismatch`, plus
+the pinned runtime and toolkit versions). A later experiment adds a sibling file
+and runs `EXPECTATIONS=<name> ./scripts/run-all-tests.sh`. The JSSE rejection
+signature above is the one observed on Java 21. A runtime that rejects in a
+different way fails closed until its own evidence is described. The runtime
+image is a build argument:
 `APP_RUNTIME_IMAGE=<image@digest> docker compose build app` rebuilds the
 runtime layer around the **same JAR** (it was checked to be byte-identical
 against a Java 25 runtime). The application logic contains no Java version.
@@ -404,12 +492,14 @@ against a Java 25 runtime). The application logic contains no Java version.
   signatures, so this is not a complete PQC migration and not FIPS-validated.
 * The Java side cannot report the negotiated group through standard APIs. The
   lab relies on OpenSSL traces or `javax.net.debug`.
-* Outbound attribution reads the upstream log lines produced during the call.
-  That is reliable because nothing else connects to the upstreams (the
-  readiness checks open no connections), but it assumes no concurrent manual
-  tests.
+* Peer checks replace the upstream container first and fail on any extra
+  connection. Manual tests against the upstreams during a run therefore make
+  the affected check fail with `AMBIGUOUS_EVIDENCE`. They are never silently
+  attributed.
 * `s_server -www` is a single-threaded test responder, not a real HTTP server.
 * `/api/crypto` is diagnostic and must not be exposed publicly.
+* The suite runs the app with JSSE debug logging, which is verbose. It does
+  not change the handshake.
 * The empty default `JAVA_TOOL_OPTIONS` makes the JVM log
   `Picked up JAVA_TOOL_OPTIONS:` at startup. This is harmless.
 * File-mode protection of the private keys is enforced only on Linux hosts.

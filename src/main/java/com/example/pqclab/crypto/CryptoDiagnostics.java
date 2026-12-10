@@ -22,7 +22,8 @@ import javax.net.ssl.SSLParameters;
  *   <li><b>available</b>: JCA algorithms (ML-KEM, ML-DSA, X25519). Having an
  *       algorithm does not mean the TLS stack can use it.</li>
  *   <li><b>configured</b>: the named groups the JSSE {@link SSLContext} enables
- *       for TLS key exchange, plus any {@code jdk.tls.namedGroups} override.</li>
+ *       for TLS key exchange, plus any {@code jdk.tls.namedGroups} override,
+ *       for the outbound HttpClient and for the inbound Tomcat listener.</li>
  *   <li><b>negotiated</b>: only visible per connection, during the handshake.
  *       This class cannot report it.</li>
  * </ul>
@@ -41,10 +42,16 @@ public class CryptoDiagnostics {
 
     private final AlgorithmLookup lookup;
     private final HttpClient upstreamHttpClient;
+    private final InboundTlsPolicy inboundTlsPolicy;
 
     public CryptoDiagnostics(AlgorithmLookup lookup, HttpClient upstreamHttpClient) {
+        this(lookup, upstreamHttpClient, null);
+    }
+
+    public CryptoDiagnostics(AlgorithmLookup lookup, HttpClient upstreamHttpClient, InboundTlsPolicy inboundTlsPolicy) {
         this.lookup = lookup;
         this.upstreamHttpClient = upstreamHttpClient;
+        this.inboundTlsPolicy = inboundTlsPolicy;
     }
 
     public Map<String, Object> report() throws NoSuchAlgorithmException {
@@ -112,6 +119,9 @@ public class CryptoDiagnostics {
                 .toList());
         String namedGroupsProperty = System.getProperty("jdk.tls.namedGroups");
         tls.put("jdkTlsNamedGroupsProperty", namedGroupsProperty == null ? "(not set - runtime defaults)" : namedGroupsProperty);
+        tls.put("inboundServer", inboundTlsPolicy == null
+                ? Map.of("status", "not available in this context")
+                : inboundTlsPolicy.report());
         tls.put("notes", List.of(
                 "Named groups listed here are configured/enabled for this JVM; they are not the group negotiated on any connection.",
                 "The default SSLContext provider does not prove which TLS implementation embedded Tomcat uses; "
