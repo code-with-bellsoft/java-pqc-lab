@@ -1,0 +1,47 @@
+# Experiment 04 override (docs/experiments/04-bouncy-castle.md), used with
+# compose.yaml by scripts/experiments/04-bouncy-castle.sh.
+#
+# Networks:
+#   default   openssl-client (inbound probes and the trigger for outbound calls), app
+#   egress    internal: app <-> upstreams          (the measured outbound calls)
+#   controls  internal: openssl-control-client <-> upstreams
+#                       (independent OpenSSL controls, separate from measured calls)
+# During a measured call no container other than the app is attached to the
+# upstreams' networks, so the peer's single logged connection is the app's.
+services:
+  app:
+    environment:
+      # sunjsse (control) | bcjsse: TLS provider of the outgoing HttpClient only
+      LAB_UPSTREAM_TLS_PROVIDER: ${LAB_UPSTREAM_TLS_PROVIDER:?set by the experiment runner}
+    networks: [default, egress]
+
+  upstream-compatible:
+    networks: [egress, controls]
+    volumes:
+      # Certificate negative controls swap this directory (same target paths
+      # replace the compose.yaml mounts); the runner always sets it.
+      - ${UPSTREAM_COMPATIBLE_CERT_DIR:?set by the experiment runner}/server.crt:/certs/server.crt:ro
+      - ${UPSTREAM_COMPATIBLE_CERT_DIR:?set by the experiment runner}/server.key:/certs/server.key:ro
+
+  upstream-hybrid-only:
+    networks: [egress, controls]
+
+  # Independent OpenSSL client for the peer controls (LAB_PEER_CLIENT_SERVICE).
+  openssl-control-client:
+    image: ${OPENSSL_IMAGE:-java-pqc-lab/openssl:local}
+    pull_policy: never
+    profiles: [tools]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs:
+      - /tmp:size=16m
+    volumes:
+      - ${LAB_CERTS_DIR:-./certs}/ca/ca.crt:/certs/ca.crt:ro
+    networks: [controls]
+
+networks:
+  egress:
+    internal: true
+  controls:
+    internal: true

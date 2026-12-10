@@ -180,6 +180,29 @@ expect_eq "real Java -> compatible success passes"  "$(status_of t-upc)" PASS
 quiet evaluate_java_upstream t-upc d compatible success:hybrid X25519MLKEM768:x25519
 expect_eq "Java -> compatible is not hybrid"        "$(status_of t-upc)" FAIL
 
+echo "== Exclusive-peer attribution (non-JSSE client, LAB_OUTBOUND_ATTRIBUTION=exclusive-peer)"
+LAB_OUTBOUND_ATTRIBUTION=exclusive-peer
+stage t-ex call-java-compatible 0 server-java-ok.log
+printf 'before exclusive=yes members=egress:app egress:upstream-compatible\nafter exclusive=yes members=egress:app egress:upstream-compatible\n' > "${RESULTS_DIR}/t-ex.peer-exclusive.txt"
+quiet evaluate_java_upstream t-ex d compatible success:x25519 X25519MLKEM768:x25519
+expect_eq "exclusive peer, one connection: passes without a JSSE trace" "$(status_of t-ex)" PASS
+stage t-ex-no call-java-compatible 0 server-java-ok.log
+printf 'before exclusive=yes members=egress:app\nafter exclusive=NO members=egress:app egress:openssl-client\n' > "${RESULTS_DIR}/t-ex-no.peer-exclusive.txt"
+quiet evaluate_java_upstream t-ex-no d compatible success:x25519 X25519MLKEM768:x25519
+expect_eq "another client on the peer's network fails" "$(status_of t-ex-no)" FAIL
+stage t-ex-missing call-java-compatible 0 server-java-ok.log
+quiet evaluate_java_upstream t-ex-missing d compatible success:x25519 X25519MLKEM768:x25519
+expect_eq "missing exclusivity snapshot fails" "$(status_of t-ex-missing)" FAIL
+stage t-ex-half call-java-compatible 0 server-java-ok.log
+echo 'before exclusive=yes members=egress:app' > "${RESULTS_DIR}/t-ex-half.peer-exclusive.txt"
+quiet evaluate_java_upstream t-ex-half d compatible success:x25519 X25519MLKEM768:x25519
+expect_eq "only one exclusivity snapshot fails" "$(status_of t-ex-half)" FAIL
+stage t-ex-two call-java-compatible 0 server-two-connections.log
+cp "${RESULTS_DIR}/t-ex.peer-exclusive.txt" "${RESULTS_DIR}/t-ex-two.peer-exclusive.txt"
+quiet evaluate_java_upstream t-ex-two d compatible success:x25519 X25519MLKEM768:x25519
+expect_eq "exclusive peer with two connections still fails" "$(status_of t-ex-two)" FAIL
+unset LAB_OUTBOUND_ATTRIBUTION
+
 echo "== Log reads never hide errors"
 compose() { echo "simulated docker failure" >&2; return 1; }
 expect_false "read_service_log reports a failed read" 'read_service_log upstream-x "${WORK}/x.log"'

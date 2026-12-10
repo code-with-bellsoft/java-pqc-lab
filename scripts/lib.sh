@@ -58,8 +58,12 @@ ROOT_DIR_DOCKER="$(host_path "${ROOT_DIR}")"
 mkdir -p "${CERTS_DIR}"
 LAB_CERTS_DIR="$(host_path "${CERTS_DIR}")"
 export LAB_CERTS_DIR
-compose() { docker compose --project-directory "${ROOT_DIR_DOCKER}" -f "${ROOT_DIR_DOCKER}/compose.yaml" "$@"; }
-compose_quiet() { docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" -f "${ROOT_DIR_DOCKER}/compose.yaml" "$@"; }
+# Opt-in for experiments: LAB_COMPOSE_OVERRIDE=<file relative to the repo root>
+# is added after compose.yaml for every Compose call of the scripts.
+COMPOSE_FILES=(-f "${ROOT_DIR_DOCKER}/compose.yaml")
+[[ -z "${LAB_COMPOSE_OVERRIDE:-}" ]] || COMPOSE_FILES+=(-f "${ROOT_DIR_DOCKER}/${LAB_COMPOSE_OVERRIDE}")
+compose() { docker compose --project-directory "${ROOT_DIR_DOCKER}" "${COMPOSE_FILES[@]}" "$@"; }
+compose_quiet() { docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" "${COMPOSE_FILES[@]}" "$@"; }
 
 lower() { printf '%s' "$1" | tr '[:upper:]' '[:lower:]'; }
 
@@ -440,6 +444,23 @@ fresh_peer() {
   printf '%s %s %s\n' "${svc}" "${cid}" "${img}" > "${RESULTS_DIR}/${svc}.peer.txt"
 }
 
+# peer_exclusive <service> - prints "exclusive=yes members=..." if the app is
+# the only container other than upstream peers attached to any network of the
+# peer, otherwise "exclusive=NO members=...". Used for LAB_OUTBOUND_ATTRIBUTION=exclusive-peer.
+peer_exclusive() {
+  local cid n c s members="" others=""
+  cid=$(service_container "$1"); [[ -n "${cid}" ]] || { echo "exclusive=NO members=peer-missing"; return 0; }
+  for n in $(docker inspect -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' "${cid}"); do
+    for c in $(docker network inspect -f '{{range $k, $v := .Containers}}{{$k}} {{end}}' "${n}"); do
+      s=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.service"}}' "${c}" 2>/dev/null || echo "?")
+      members+="${n##*_}:${s:-?} "
+      [[ "${s}" == upstream-* ]] || others+="${s:-?} "
+    done
+  done
+  if [[ "$(printf '%s\n' ${others} | sort -u | tr '\n' ' ')" == "app " ]]; then echo "exclusive=yes members=${members% }"
+  else echo "exclusive=NO members=${members% }"; fi
+}
+
 # wait_peer_connections <service> <log file> <parsed file> - polls the peer's
 # log until it shows at least one finished handshake (alert or Finished),
 # then reads it once more. Returns 1 on a log read error.
@@ -493,15 +514,19 @@ run_s_client() {
     | timeout ${TEST_TIMEOUT} openssl s_client -connect ${host}:8443 -servername ${host} \
         -CAfile /certs/ca.crt -verify_hostname ${host} -verify_return_error \
         -tls1_3 ${group_opt} -ign_eof -trace -msgfile /dev/stderr"
-  raw_s_client "${id}" "${cmd}"
+  # Opt-in for experiments: LAB_PEER_CLIENT_SERVICE runs probes of the
+  # upstream peers from a separate client service (default: openssl-client).
+  local client=openssl-client
+  [[ "${host}" != upstream-* || -z "${LAB_PEER_CLIENT_SERVICE:-}" ]] || client=${LAB_PEER_CLIENT_SERVICE}
+  raw_s_client "${id}" "${cmd}" "${client}"
 }
 
-# raw_s_client <id> <shell command> - runs a command in the openssl-client
-# container, bounded on the host by PROBE_WALL_TIMEOUT.
+# raw_s_client <id> <shell command> [<client service>] - runs a command in the
+# openssl-client container (or the given service), bounded on the host by PROBE_WALL_TIMEOUT.
 raw_s_client() {
   local rc=0
   timeout -k 5 "${PROBE_WALL_TIMEOUT}" docker compose --progress quiet --project-directory "${ROOT_DIR_DOCKER}" \
-      -f "${ROOT_DIR_DOCKER}/compose.yaml" run --rm -T openssl-client sh -c "$2" \
+      "${COMPOSE_FILES[@]}" run --rm -T "${3:-openssl-client}" sh -c "$2" \
     > "${RESULTS_DIR}/$1.stdout.txt" 2> "${RESULTS_DIR}/$1.trace.txt" || rc=$?
   echo "${rc}" > "${RESULTS_DIR}/$1.exit"
 }
@@ -686,12 +711,22 @@ check_java_upstream() {
   r=$(fresh_peer "${svc}") || { record FAIL "${id}" "${desc}" "fresh-peer: ${r}"; return 0; }
   policy=$(peer_policy "${svc}") || policy=""
 
+  if [[ "${LAB_OUTBOUND_ATTRIBUTION:-jsse-random}" == exclusive-peer ]]; then
+    echo "before $(peer_exclusive "${svc}")" > "${RESULTS_DIR}/${id}.peer-exclusive.txt"
+  fi
   run_s_client "${id}" app default "/api/upstream?target=${target}"
+  if [[ "${LAB_OUTBOUND_ATTRIBUTION:-jsse-random}" == exclusive-peer ]]; then
+    echo "after $(peer_exclusive "${svc}")" >> "${RESULTS_DIR}/${id}.peer-exclusive.txt"
+  fi
 
   wait_peer_connections "${svc}" "${RESULTS_DIR}/${id}.upstream-trace.txt" "${RESULTS_DIR}/${id}.upstream-parsed.txt" \
     || echo "log-read-error(${svc})" >> "${RESULTS_DIR}/${id}.collect-error"
   rnd=$(field "$(head -n 1 "${RESULTS_DIR}/${id}.upstream-parsed.txt" 2>/dev/null || true)" random)
-  wait_log_contains app "${RESULTS_DIR}/${id}.app-log.txt" "${rnd}" || rc_log=$?
+  if [[ "${LAB_OUTBOUND_ATTRIBUTION:-jsse-random}" == exclusive-peer ]]; then
+    read_service_log app "${RESULTS_DIR}/${id}.app-log.txt" || rc_log=2   # no client random to wait for
+  else
+    wait_log_contains app "${RESULTS_DIR}/${id}.app-log.txt" "${rnd}" || rc_log=$?
+  fi
   [[ "${rc_log}" != 2 ]] || echo "log-read-error(app)" >> "${RESULTS_DIR}/${id}.collect-error"
 
   evaluate_java_upstream "${id}" "${desc}" "${target}" "${expect}" "${policy}"
@@ -718,10 +753,21 @@ evaluate_java_upstream() {
   else
     rec=$(head -n 1 "${RESULTS_DIR}/${id}.upstream-parsed.txt")
     offered=$(field "${rec}" offered); selected=$(field "${rec}" selected); alert=$(field "${rec}" alert)
-    local seg="${RESULTS_DIR}/${id}.java-client-evidence.txt"
-    : > "${seg}"
-    if [[ -f "${app_log}" ]]; then jsse_segment "${app_log}" "$(field "${rec}" random)" client > "${seg}"; fi
-    [[ -s "${seg}" ]] || { ok=false; why+=" connection-not-attributed-to-app(random not in app JSSE log)"; }
+    if [[ "${LAB_OUTBOUND_ATTRIBUTION:-jsse-random}" == exclusive-peer ]]; then
+      # No SunJSSE trace exists for a non-JSSE client: the connection is the
+      # app's because the app was the only non-peer container on the peer's
+      # networks before and after the call, and the peer saw exactly one
+      # connection, which is not the trigger client's own connection.
+      local ex="${RESULTS_DIR}/${id}.peer-exclusive.txt"
+      [[ "$(grep -c '^\(before\|after\) exclusive=yes ' "${ex}" 2>/dev/null)" == 2 ]] \
+        || { ok=false; why+=" connection-not-attributed-to-app(peer not exclusive to app: $(if [[ -f "${ex}" ]]; then tr '\n' ' ' < "${ex}"; else echo no-snapshot; fi))"; }
+      [[ "$(field "${rec}" random)" != "${RANDOM_CH}" ]] || { ok=false; why+=" peer-connection-is-the-trigger-client"; }
+    else
+      local seg="${RESULTS_DIR}/${id}.java-client-evidence.txt"
+      : > "${seg}"
+      if [[ -f "${app_log}" ]]; then jsse_segment "${app_log}" "$(field "${rec}" random)" client > "${seg}"; fi
+      [[ -s "${seg}" ]] || { ok=false; why+=" connection-not-attributed-to-app(random not in app JSSE log)"; }
+    fi
   fi
 
   case "${expect}" in
